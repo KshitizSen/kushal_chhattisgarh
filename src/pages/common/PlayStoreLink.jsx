@@ -74,7 +74,7 @@ const PlayStoreLink = () => {
           </a>
 
           <h2 className="mt-5 font-heading text-2xl font-semibold text-gray-900 dark:text-white">
-            Kushal CG Mobile App
+            Kushal CG Mobile App For VT's
           </h2>
           <p className="mt-2 max-w-xl text-sm text-gray-500 dark:text-gray-400 sm:text-base">
             Open the application on Google Play Store or copy the link to share it.
