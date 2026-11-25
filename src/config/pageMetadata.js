@@ -24,6 +24,7 @@ const pageMetadata = [
   { path: '/vtp/schools', title: 'Schools List', description: 'Schools mapped to your VTP organization.' },
   { path: '/vtp/trades', title: 'Trades List', description: 'Unique trades mapped to your VTP organization.' },
   { path: '/vtp/dashboard', title: 'VTP Dashboard', description: 'Overview of schools, VT staff and trades mapped to your organization.' },
+  { path: '/vtp/play-store', title: 'Play Store', description: 'Open or copy the Kushal CG mobile app Play Store link.' },
 
   { path: '/principal/guide', title: 'Principal User Guide', description: 'Principal login ke available modules aur working steps.' },
   { path: '/principal/attendance-status', title: 'Attendance Status', description: 'Monitor live and historical vocational teacher attendance.' },
@@ -37,6 +38,7 @@ const pageMetadata = [
   { path: '/principal/holidays', title: 'Holiday Management', description: 'Manage government and school-specific holidays.' },
   { path: '/principal/reports', title: 'Monthly VT Approval Reports', description: 'Review monthly attendance reports for your school.' },
   { path: '/principal/dashboard', title: 'Principal Dashboard', description: 'School-level overview of vocational training operations.' },
+  { path: '/principal/play-store', title: 'Play Store', description: 'Open or copy the Kushal CG mobile app Play Store link.' },
 
   { path: '/deo/guide', title: 'DEO User Guide', description: 'DEO login ke available modules aur working steps.' },
   { path: '/deo/attendance-status', title: 'Attendance Status', description: 'Monitor live attendance and approve VT reports across your district.' },

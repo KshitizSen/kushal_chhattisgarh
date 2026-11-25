@@ -9,6 +9,7 @@ import VocationalTrainingRequests from '../pages/common/VocationalTrainingReques
 import ProtectedRoute from './ProtectedRoute';
 import AttendanceStatus from '../pages/principal/AttendanceStatus';
 import UserGuide from '../pages/common/UserGuide';
+import PlayStoreLink from '../pages/common/PlayStoreLink';
 
 const PrincipalRoutes = () => {
   const allowedRoles = ['principal'];
@@ -26,6 +27,10 @@ const PrincipalRoutes = () => {
             <Dashboard />
           </ProtectedRoute>
         }
+      />
+      <Route
+        path="play-store"
+        element={<ProtectedRoute allowedRoles={allowedRoles}><PlayStoreLink /></ProtectedRoute>}
       />
       <Route
         path="school-overview"

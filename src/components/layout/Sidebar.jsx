@@ -20,6 +20,7 @@ import {
   CheckCircle,
   MapPinCheck,
   CircleHelp,
+  Play,
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 
@@ -106,6 +107,7 @@ const Sidebar = ({ collapsed = false, onToggleCollapse, onClose }) => {
         title: 'Reports',
         items: [
           { path: '/vtp/monthly-reports', label: 'Monthly Reports', icon: <FileText className="h-5 w-5" /> },
+          { path: '/vtp/play-store', label: 'Play Store', icon: <Play className="h-5 w-5" /> },
         ],
       },
     ];
@@ -131,6 +133,7 @@ const Sidebar = ({ collapsed = false, onToggleCollapse, onClose }) => {
         title: 'Reports',
         items: [
           { path: '/principal/reports', label: 'Monthly Reports', icon: <FileText className="h-5 w-5" /> },
+          { path: '/principal/play-store', label: 'Play Store', icon: <Play className="h-5 w-5" /> },
         ],
       },
     ];
