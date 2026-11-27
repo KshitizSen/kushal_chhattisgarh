@@ -11,7 +11,6 @@ import {
   ChevronRight,
   Eye,
 } from 'lucide-react';
-import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
 import vtpService from '../../services/vtpService';
 import Card from '../../components/common/Card';
@@ -23,6 +22,7 @@ import Input from '../../components/common/Input';
 import Loader from '../../components/common/Loader';
 import ApprovalRemarksField from '../../components/common/ApprovalRemarksField';
 import ApprovalSourceBadge from '../../components/common/ApprovalSourceBadge';
+import DismissibleNotice from '../../components/common/DismissibleNotice';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 const fmtDate = (iso) =>
@@ -396,17 +396,12 @@ const AttendanceRequests = ({ initialTab = 'onduty', hideTabs = false }) => {
 
       {/* Pending Alert Banner */}
       {counts.pending > 0 && (
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-4 flex items-center gap-3"
-        >
-          <AlertCircle className="h-5 w-5 text-yellow-600 dark:text-yellow-400 flex-shrink-0" />
+        <DismissibleNotice closeLabel="Dismiss pending request warning">
           <p className="text-yellow-800 dark:text-yellow-200">
             <span className="font-semibold">{counts.pending}</span> request
             {counts.pending > 1 ? 's' : ''} awaiting your approval.
           </p>
-        </motion.div>
+        </DismissibleNotice>
       )}
 
       {/* Filters */}

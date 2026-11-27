@@ -17,7 +17,6 @@ import {
   School,
   CreditCard,
 } from 'lucide-react';
-import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
 import api from '../../services/api';
 import Card from '../../components/common/Card';
@@ -28,6 +27,7 @@ import Modal from '../../components/common/Modal';
 import Input from '../../components/common/Input';
 import Loader from '../../components/common/Loader';
 import ApprovalRemarksField from '../../components/common/ApprovalRemarksField';
+import DismissibleNotice from '../../components/common/DismissibleNotice';
 
 // ── Approval status pill (same as Principal) ─────────────────────────────────
 const ApprovalPill = ({ status }) => {
@@ -320,18 +320,13 @@ const VtApprovals = () => {
 
       {/* Pending Alert Banner */}
       {counts.pending > 0 && (
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-4 flex items-center gap-3"
-        >
-          <AlertCircle className="h-5 w-5 text-yellow-600 dark:text-yellow-400 flex-shrink-0" />
+        <DismissibleNotice closeLabel="Dismiss pending approval warning">
           <p className="text-yellow-800 dark:text-yellow-200">
             <span className="font-semibold">{counts.pending}</span> VT
             {counts.pending > 1 ? 's are' : ' is'} awaiting your VTP approval.
             Please review their applications.
           </p>
-        </motion.div>
+        </DismissibleNotice>
       )}
 
       {/* Filters */}

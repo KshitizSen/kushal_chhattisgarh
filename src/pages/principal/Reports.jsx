@@ -3,7 +3,6 @@ import {
   FileText, Download, CheckCircle, XCircle, Clock, AlertCircle,
   RefreshCw, Search, Filter, FilePlus, ShieldCheck, ShieldX, ShieldAlert,
 } from 'lucide-react';
-import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
 import api from '../../services/api';
 import Card from '../../components/common/Card';
@@ -15,6 +14,7 @@ import Input from '../../components/common/Input';
 import Loader from '../../components/common/Loader';
 import Pagination from '../../components/common/Pagination';
 import ApprovalSourceBadge from '../../components/common/ApprovalSourceBadge';
+import DismissibleNotice from '../../components/common/DismissibleNotice';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 const MONTHS = [
@@ -413,17 +413,12 @@ const Reports = () => {
 
       {/* Alert Banner */}
       {counts.pending_my_action > 0 && (
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-4 flex items-center gap-3"
-        >
-          <AlertCircle className="h-5 w-5 text-yellow-600 dark:text-yellow-400 flex-shrink-0" />
+        <DismissibleNotice closeLabel="Dismiss pending report warning">
           <p className="text-yellow-800 dark:text-yellow-200">
             <span className="font-semibold">{counts.pending_my_action}</span> report
             {counts.pending_my_action !== 1 ? 's are' : ' is'} awaiting your approval for {MONTHS[selectedMonth - 1]} {selectedYear}.
           </p>
-        </motion.div>
+        </DismissibleNotice>
       )}
 
       {/* Search Filter */}

@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import api from '../../services/api';
 import Card from '../../components/common/Card';
 import Loader from '../../components/common/Loader';
+import DismissibleNotice from '../../components/common/DismissibleNotice';
 
 const initialCounts = { total_schools: 0, total_vts: 0, total_trades: 0 };
 
@@ -48,9 +49,9 @@ const VTPDashboard = () => {
       </div>
     </div>
 
-    <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200 sm:text-base">
+    <DismissibleNotice className="text-sm font-medium sm:text-base" closeLabel="Dismiss UDISE note">
       <span className="font-bold">NOTE:</span> It is mandatory for VTs to make entries on the UDISE portal.
-    </div>
+    </DismissibleNotice>
 
     <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
       {cards.map(({ title, value, Icon, color, background, to }) => <Link key={title} to={to} className="block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-primary-500"><Card variant="elevated">

@@ -18,6 +18,7 @@ import toast from 'react-hot-toast';
 import Button from '../../components/common/Button';
 import Modal from '../../components/common/Modal';
 import Pagination from '../../components/common/Pagination';
+import DismissibleNotice from '../../components/common/DismissibleNotice';
 import api from '../../services/api';
 
 const INITIAL_SCHOOLS = [
@@ -991,12 +992,11 @@ const Attendance = ({ embedded = false }) => {
       </div>
 
       {counts.pending > 0 && (
-        <div className="flex items-center gap-3 rounded-[1.5rem] border border-yellow-200 bg-yellow-50 px-5 py-4 text-yellow-800 dark:border-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-200">
-          <AlertCircle className="h-5 w-5 flex-shrink-0" />
+        <DismissibleNotice className="rounded-[1.5rem] px-5 py-4" closeLabel="Dismiss pending report warning">
           <p className="text-sm">
             <span className="font-semibold">{counts.pending}</span> school reports awaiting your review.
           </p>
-        </div>
+        </DismissibleNotice>
       )}
 
       {countsError && (

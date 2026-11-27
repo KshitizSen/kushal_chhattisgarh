@@ -40,7 +40,7 @@ const Header = ({ onMenuToggle }) => {
 
   return (
     <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/95 px-3 py-2 backdrop-blur-sm dark:border-gray-800 dark:bg-gray-950/95 sm:px-5 lg:px-6">
-      <div className="mx-auto max-w-7xl">
+      <div className="w-full">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <button

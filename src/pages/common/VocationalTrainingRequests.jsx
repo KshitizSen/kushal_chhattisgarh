@@ -59,7 +59,9 @@ const VocationalTrainingRequests = () => {
           ))}
         </div>
       </div>
-      {renderContent()}
+      <div key={activeTab}>
+        {renderContent()}
+      </div>
     </div>
   );
 };
