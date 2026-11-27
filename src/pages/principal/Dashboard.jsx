@@ -1,18 +1,15 @@
 ﻿import React, { useEffect, useState } from 'react';
 import {
-  Users,
   Calendar,
   BookOpen,
   FileText,
-  Clock,
-  UserCheck,
-  UserX,
   AlertCircle,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { StatCard, StatCardGrid } from '../../components/common/Card';
 import Button from '../../components/common/Button';
 import api from '../../services/api';
+import VtSummaryCards, { EMPTY_SUMMARY } from '../../components/dashboard/VtSummaryCards';
 
 const PrincipalDashboard = () => {
   const navigate = useNavigate();
@@ -20,16 +17,11 @@ const PrincipalDashboard = () => {
   // ── VT counts from GET /vt/list?status=all ────────────────────────────
   const [vtCounts, setVtCounts] = useState({ total: 0, pending: 0, accepted: 0, rejected: 0 });
   const [vtLoading, setVtLoading] = useState(true);
-
-  // ── Today's attendance from POST /attendance/headmaster ───────────────
-  const [attCounts, setAttCounts] = useState({ present: 0, late: 0, absent: 0 });
-  const [attLoading, setAttLoading] = useState(true);
-
-  const loading = vtLoading || attLoading;
+  const [vtSummary, setVtSummary] = useState(EMPTY_SUMMARY);
+  const [summaryLoading, setSummaryLoading] = useState(true);
+  const [summaryError, setSummaryError] = useState('');
 
   useEffect(() => {
-    const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
-
     // ── 1. VT counts ──────────────────────────────────────────────────────
     const fetchVtCounts = async () => {
       try {
@@ -49,75 +41,34 @@ const PrincipalDashboard = () => {
       }
     };
 
-    // ── 2. Today's attendance counts ──────────────────────────────────────
-    const fetchTodayAttendance = async () => {
+    const fetchVtSummary = async () => {
       try {
-        const res = await api.post('/attendance/headmaster', {
-          filter_type:  'date',
-          filter_value: today,
-          limit:        200,
-          page:         1,
-        });
-        if (res.data?.status) {
-          const records = res.data.data || [];
-          const s = { present: 0, late: 0, absent: 0 };
-          records.forEach((r) => {
-            if (r.status === 'present') s.present++;
-            else if (r.status === 'late') s.late++;
-            else if (r.status === 'absent') s.absent++;
-          });
-          setAttCounts(s);
-        }
-      } catch {
-        // keep defaults
+        setSummaryError('');
+        const res = await api.get('/headmaster/dashboard-counts');
+        if (!res.data?.status) throw new Error(res.data?.message || 'Unable to load VT summary.');
+        setVtSummary(res.data.data?.vt_summary || EMPTY_SUMMARY);
+      } catch (error) {
+        setSummaryError(error?.response?.data?.message || error.message || 'Unable to load VT summary.');
       } finally {
-        setAttLoading(false);
+        setSummaryLoading(false);
       }
     };
 
     fetchVtCounts();
-    fetchTodayAttendance();
+    fetchVtSummary();
   }, []);
 
 
   // ── Stat cards ────────────────────────────────────────────────────────
   const stats = [
     {
-      title:   'Total VTs',
-      value:   loading ? '…' : vtCounts.total,
-      change:  `${vtCounts.accepted} accepted`,
-      icon:    <Users className="h-6 w-6" />,
-      color:   'bg-blue-500',
-      trend:   'neutral',
-      onClick: () => navigate('/principal/teacher-approval'),
-    },
-    {
       title:   'Pending Approvals',
-      value:   loading ? '…' : vtCounts.pending,
+      value:   vtLoading ? '…' : vtCounts.pending,
       change:  vtCounts.pending > 0 ? 'Needs action' : 'All clear',
       icon:    <AlertCircle className="h-6 w-6" />,
       color:   'bg-orange-500',
       trend:   vtCounts.pending > 0 ? 'up' : 'neutral',
       onClick: () => navigate('/principal/teacher-approval'),
-    },
-    {
-      title:   'Today Present',
-      value:   loading ? '…' : attCounts.present,
-      change:  'Checked in today',
-      icon:    <UserCheck className="h-6 w-6" />,
-      color:   'bg-green-500',
-      trend:   'up',
-      onClick: () => navigate('/principal/attendance-status?view=today'),
-    },
-
-    {
-      title:   'Absent Today',
-      value:   loading ? '…' : attCounts.absent,
-      change:  'Not checked in',
-      icon:    <UserX className="h-6 w-6" />,
-      color:   'bg-red-500',
-      trend:   attCounts.absent > 0 ? 'down' : 'neutral',
-      onClick: () => navigate('/principal/attendance-status?view=today'),
     },
     {
       title:   'Activities',
@@ -179,6 +130,14 @@ const PrincipalDashboard = () => {
           </div>
         ))}
       </StatCardGrid>
+
+      {summaryError && (
+        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/20 dark:text-red-300">
+          {summaryError}
+        </div>
+      )}
+
+      <VtSummaryCards summary={vtSummary} loading={summaryLoading} />
 
     </div>
   );

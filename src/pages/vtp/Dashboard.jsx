@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BriefcaseBusiness, School, Users } from 'lucide-react';
+import { BriefcaseBusiness, School } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../services/api';
 import Card from '../../components/common/Card';
 import Loader from '../../components/common/Loader';
 import DismissibleNotice from '../../components/common/DismissibleNotice';
+import VtSummaryCards, { EMPTY_SUMMARY } from '../../components/dashboard/VtSummaryCards';
 
-const initialCounts = { total_schools: 0, total_vts: 0, total_trades: 0 };
+const initialCounts = { total_schools: 0, total_vts: 0, total_trades: 0, vt_summary: EMPTY_SUMMARY };
 
 const VTPDashboard = () => {
   const [counts, setCounts] = useState(initialCounts);
@@ -33,11 +34,10 @@ const VTPDashboard = () => {
 
   const cards = [
     { title: 'Number of Schools', value: counts.total_schools, Icon: School, color: 'text-blue-600', background: 'bg-blue-100 dark:bg-blue-900/30', to: '/vtp/schools' },
-    { title: "Number of VT's", value: counts.total_vts, Icon: Users, color: 'text-emerald-600', background: 'bg-emerald-100 dark:bg-emerald-900/30', to: '/vtp/vt-list' },
     { title: 'Number of Trades', value: counts.total_trades, Icon: BriefcaseBusiness, color: 'text-violet-600', background: 'bg-violet-100 dark:bg-violet-900/30', to: '/vtp/trades' },
   ];
 
-  if (loading && !Object.values(counts).some(Boolean)) {
+  if (loading && !counts.total_schools && !counts.total_vts && !counts.total_trades) {
     return <div className="flex h-[60vh] items-center justify-center"><Loader size="lg" text="Loading VTP dashboard..." /></div>;
   }
 
@@ -64,6 +64,8 @@ const VTPDashboard = () => {
         </div>
       </Card></Link>)}
     </div>
+
+    <VtSummaryCards summary={counts.vt_summary} loading={loading} />
   </div>;
 };
 

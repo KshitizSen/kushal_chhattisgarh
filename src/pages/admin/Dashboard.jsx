@@ -9,6 +9,7 @@ import Button from '../../components/common/Button';
 import BarChart from '../../components/charts/BarChart';
 import LineChart from '../../components/charts/LineChart';
 import { getAdminDashboardCounts } from '../../services/adminService';
+import VtSummaryCards, { EMPTY_SUMMARY } from '../../components/dashboard/VtSummaryCards';
 
 const defaultDashboardCounts = {
   total_schools: 0,
@@ -16,6 +17,7 @@ const defaultDashboardCounts = {
   total_deo: 0,
   total_vt_staff: 0,
   total_trades: 0,
+  vt_summary: EMPTY_SUMMARY,
 };
 
 const formatCount = (value) => Number(value || 0).toLocaleString('en-IN');
@@ -65,13 +67,6 @@ const AdminDashboard = () => {
       icon: <ShieldCheck className="w-6 h-6" />,
       description: 'District education officers',
       to: '/admin/manage-deo',
-    },
-    {
-      title: 'VT Staff',
-      value: isCountsLoading ? '...' : formatCount(dashboardCounts.total_vt_staff),
-      icon: <Users className="w-6 h-6" />,
-      description: 'VT staff',
-      to: '/admin/attendance-status?view=all-vts',
     },
     {
       title: 'Total Trades',
@@ -160,6 +155,8 @@ const AdminDashboard = () => {
           </Link>
         ))}
       </StatCardGrid>
+
+      <VtSummaryCards summary={dashboardCounts.vt_summary} loading={isCountsLoading} />
 
       {/* Charts */}
       {/* <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

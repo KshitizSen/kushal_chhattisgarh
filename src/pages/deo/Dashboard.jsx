@@ -2,17 +2,18 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Clock,
   School,
-  Users,
   BookOpen,
 } from 'lucide-react';
 import { StatCardGrid } from '../../components/common/Card';
 import api from '../../services/api';
+import VtSummaryCards, { EMPTY_SUMMARY } from '../../components/dashboard/VtSummaryCards';
 
 const initialCounts = {
   schools: 0,
   vts: 0,
   vtps: 0,
   trades: 0,
+  vtSummary: EMPTY_SUMMARY,
 };
 
 const DeoDashboard = () => {
@@ -25,14 +26,15 @@ const DeoDashboard = () => {
     setError('');
 
     try {
-      const response = await api.get('/deo/schools-vts');
-      const apiCounts = response.data?.counts || {};
+      const response = await api.get('/deo/dashboard-counts');
+      const apiCounts = response.data?.data || {};
 
       setCounts({
-        schools: apiCounts.schools ?? 0,
-        vts: apiCounts.vts ?? 0,
-        vtps: apiCounts.vtps ?? 0,
-        trades: apiCounts.trades ?? 0,
+        schools: apiCounts.total_schools ?? 0,
+        vts: apiCounts.total_vts ?? 0,
+        vtps: apiCounts.total_vtps ?? 0,
+        trades: apiCounts.total_trades ?? 0,
+        vtSummary: apiCounts.vt_summary ?? EMPTY_SUMMARY,
       });
     } catch (err) {
       setError(err?.response?.data?.message || 'Unable to load DEO dashboard counts.');
@@ -49,7 +51,6 @@ const DeoDashboard = () => {
   const stats = useMemo(
     () => [
       { label: 'Total Schools', value: counts.schools, Icon: School, bg: 'bg-blue-500' },
-      { label: 'Total VTs', value: counts.vts, Icon: Users, bg: 'bg-indigo-500' },
       { label: 'Total VTPs', value: counts.vtps, Icon: Clock, bg: 'bg-yellow-500' },
       { label: 'Total Trades', value: counts.trades, Icon: BookOpen, bg: 'bg-emerald-500' },
     ],
@@ -91,6 +92,8 @@ const DeoDashboard = () => {
           </div>
         ))}
       </StatCardGrid>
+
+      <VtSummaryCards summary={counts.vtSummary} loading={loading} />
     </div>
   );
 };
