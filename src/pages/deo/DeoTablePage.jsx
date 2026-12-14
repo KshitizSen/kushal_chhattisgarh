@@ -1,4 +1,4 @@
-﻿/* eslint-disable react-hooks/set-state-in-effect */
+/* eslint-disable react-hooks/set-state-in-effect */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
@@ -192,7 +192,7 @@ const pageConfig = {
       { key: 'seno', header: 'Se no', render: (value) => <span className="text-sm text-gray-500 dark:text-gray-400">{value}</span> },
       { key: 'school_name', header: 'School', render: schoolCell },
       { key: 'block_name', header: 'Block', render: (value, row) => <div><p>{value || '-'}</p><p className="text-xs text-gray-500">{row.district_name || '-'}</p></div> },
-      { key: 'hm_approval_status', header: 'Principle Status', render: (value) => <StatusBadge status={value || 'pending'} /> },
+      { key: 'hm_approval_status', header: 'Principal Status', render: (value) => <StatusBadge status={value || 'pending'} /> },
       { key: 'deo_approval_status', header: 'DEO Status', render: (value) => <StatusBadge status={value || 'pending'} /> },
       { key: 'vtp_approval_status', header: 'VTP Status', render: (value) => <StatusBadge status={value || 'pending'} /> },
     ],

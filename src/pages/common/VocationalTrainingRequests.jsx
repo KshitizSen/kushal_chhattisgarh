@@ -2,13 +2,13 @@ import { useSearchParams } from 'react-router-dom';
 import { ClipboardCheck, ClipboardList, CalendarDays, Smartphone, Phone, CalendarCheck } from 'lucide-react';
 import useAuthStore from '../../store/authStore';
 import VtpRegistrationApprovals from '../vtp/VtApprovals';
-import PrincipleRegistrationApprovals from '../principal/TeacherApproval';
+import PrincipalRegistrationApprovals from '../principal/TeacherApproval';
 import VtpAttendanceRequests from '../vtp/AttendanceRequests';
-import PrincipleAttendanceRequests from '../principal/AttendanceRequests';
+import PrincipalAttendanceRequests from '../principal/AttendanceRequests';
 import DeviceChangeRequests from './DeviceChangeRequests';
 import VtStaffList from '../vtp/VtStaffList';
 import VtpLeaveManagement from '../vtp/LeaveManagement';
-import PrincipleLeaveManagement from '../principal/LeaveManagement';
+import PrincipalLeaveManagement from '../principal/LeaveManagement';
 
 const VocationalTrainingRequests = () => {
   const role = useAuthStore((state) => state.user?.role);
@@ -29,14 +29,14 @@ const VocationalTrainingRequests = () => {
   ];
 
   const renderContent = () => {
-    if (activeTab === 'registration') return isVtp ? <VtpRegistrationApprovals /> : <PrincipleRegistrationApprovals />;
+    if (activeTab === 'registration') return isVtp ? <VtpRegistrationApprovals /> : <PrincipalRegistrationApprovals />;
     if (activeTab === 'onduty') return isVtp
       ? <VtpAttendanceRequests initialTab="onduty" hideTabs />
-      : <PrincipleAttendanceRequests initialTab="onduty" hideTabs />;
+      : <PrincipalAttendanceRequests initialTab="onduty" hideTabs />;
     if (activeTab === 'regularization') return isVtp
       ? <VtpAttendanceRequests initialTab="regularization" hideTabs />
-      : <PrincipleAttendanceRequests initialTab="regularization" hideTabs />;
-    if (activeTab === 'leave') return isVtp ? <VtpLeaveManagement /> : <PrincipleLeaveManagement />;
+      : <PrincipalAttendanceRequests initialTab="regularization" hideTabs />;
+    if (activeTab === 'leave') return isVtp ? <VtpLeaveManagement /> : <PrincipalLeaveManagement />;
     if (activeTab === 'device') return <DeviceChangeRequests />;
     return <VtStaffList initialTab="mobile-requests" hideTabs />;
   };

@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   FileText, Download, CheckCircle, XCircle, Clock, AlertCircle,
   Search, Filter, ShieldCheck, ShieldX, ShieldAlert, FileSpreadsheet,
@@ -290,7 +290,7 @@ const MonthlyReports = () => {
     {
       key: 'hm_approval_status',
       header: 'Principal',
-      render: (value, row) => <div className="flex flex-col items-start gap-1"><ApprovalPill status={value} label={value === 'approved' ? 'Principle Approved' : value === 'rejected' ? 'Principle Rejected' : 'Principle Pending'} /><ApprovalSourceBadge type={row.hm_approval_type} /></div>,
+      render: (value, row) => <div className="flex flex-col items-start gap-1"><ApprovalPill status={value} label={value === 'approved' ? 'Principal Approved' : value === 'rejected' ? 'Principal Rejected' : 'Principal Pending'} /><ApprovalSourceBadge type={row.hm_approval_type} /></div>,
     },
     {
       key: 'deo_approval_status',
@@ -431,7 +431,7 @@ const MonthlyReports = () => {
         <DismissibleNotice closeLabel="Dismiss pending report warning">
           <p className="text-yellow-800 dark:text-yellow-200">
             <span className="font-semibold">{counts.pending_my_action}</span> report
-            {counts.pending_my_action !== 1 ? 's have' : ' has'} Principle approval and are waiting for your DEO approval.
+            {counts.pending_my_action !== 1 ? 's have' : ' has'} Principal approval and are waiting for your DEO approval.
           </p>
         </DismissibleNotice>
       )}
@@ -592,7 +592,7 @@ const MonthlyReports = () => {
               <p className="text-xs font-semibold text-primary-600">{approveModal.report.teacher_code || '—'}</p>
               <p className="text-sm text-gray-500">{approveModal.report.school_name} · {approveModal.report.trade}</p>
               <div className="flex gap-2 mt-1">
-                <ApprovalPill status={approveModal.report.hm_approval_status} label="Principle Approved" />
+                <ApprovalPill status={approveModal.report.hm_approval_status} label="Principal Approved" />
               </div>
             </div>
           )}

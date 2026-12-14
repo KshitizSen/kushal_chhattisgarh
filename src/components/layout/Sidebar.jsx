@@ -23,6 +23,8 @@ import {
   Play,
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
+import api from '../../services/api';
+import { getVskSsoLogoutUrl } from '../../services/vskSso';
 
 const normalizePath = (path) => {
   if (!path || path === '/') {
@@ -171,9 +173,24 @@ const Sidebar = ({ collapsed = false, onToggleCollapse, onClose }) => {
     }
   };
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
     onClose?.();
+    if (user?.auth_method === 'sso') {
+      try {
+        await api.post('/auth/logout', { refresh_token: user.refresh_token });
+      } catch {
+        // Clear the local session and browser cookie even if token revocation is unavailable.
+      }
+      logout();
+      const ssoLogoutUrl = getVskSsoLogoutUrl();
+      if (ssoLogoutUrl) {
+        window.location.assign(ssoLogoutUrl);
+        return;
+      }
+      window.location.assign('/vtp/login');
+      return;
+    }
+    logout();
   };
 
   return (

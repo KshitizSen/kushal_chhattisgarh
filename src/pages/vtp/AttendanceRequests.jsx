@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   CalendarDays,
   CheckCircle,
@@ -280,7 +280,7 @@ const AttendanceRequests = ({ initialTab = 'onduty', hideTabs = false }) => {
     },
     {
       key: 'hm_status',
-      header: 'Principle Status',
+      header: 'Principal Status',
       render: (_, row) => <div className="flex flex-col items-start gap-1"><StatusBadge status={row.hm_status || 'pending'} /><ApprovalSourceBadge type={row.hm_approval_type} /></div>,
     },
     {
@@ -569,11 +569,11 @@ const AttendanceRequests = ({ initialTab = 'onduty', hideTabs = false }) => {
               <h3 className="font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-2">Approval Flow</h3>
               <div className="space-y-4 text-sm">
 
-                {/* Principle Section */}
+                {/* Principal Section */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-100 dark:border-gray-700">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-medium text-gray-900 dark:text-white">Principle Status</span>
+                      <span className="font-medium text-gray-900 dark:text-white">Principal Status</span>
                       <span className={`text-xs px-2 py-0.5 rounded-full border capitalize ${getStatusColor(selectedRequest.hm_status)}`}>
                         {selectedRequest.hm_status === 'approved' && '✅ '}
                         {selectedRequest.hm_status === 'rejected' && '❌ '}
@@ -583,7 +583,7 @@ const AttendanceRequests = ({ initialTab = 'onduty', hideTabs = false }) => {
                     </div>
                     {selectedRequest.hm_status !== 'pending' && (
                       <div className="text-xs text-gray-500 mt-1">
-                        By: {selectedRequest.hm_approved_by_name || 'Principle'} <br />
+                        By: {selectedRequest.hm_approved_by_name || 'Principal'} <br />
                         At: {fmtDateTime(selectedRequest.hm_action_at)}
                       </div>
                     )}

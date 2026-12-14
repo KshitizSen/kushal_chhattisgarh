@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle,
   XCircle,
@@ -411,7 +411,7 @@ const VtApprovals = () => {
                 Are you sure you want to approve this teacher?
               </p>
               <p className="text-sm text-gray-600 dark:text-gray-400">
-                Account becomes active only after <strong>both</strong> Principle and VTP approve.
+                Account becomes active only after <strong>both</strong> Principal and VTP approve.
               </p>
             </div>
           </div>
@@ -452,7 +452,7 @@ const VtApprovals = () => {
                   </p>
                 </div>
                 <div>
-                  <span className="text-gray-500">Principle Status:</span>
+                  <span className="text-gray-500">Principal Status:</span>
                   <ApprovalPill status={selectedVt.vt_approval_status} />
                 </div>
                 <div>

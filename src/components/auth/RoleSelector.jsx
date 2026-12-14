@@ -4,9 +4,9 @@ import { Shield, GraduationCap, Landmark, Users, Loader2 } from 'lucide-react';
 
 // Map backend role names → display config
 const ROLE_DISPLAY = {
-  admin:                       { label: 'Admin',     description: 'Administrator',         icon: Shield },
+  admin:                       { label: 'Admin',     description: 'Admin / Developer',     icon: Shield },
   vocational_teacher_provider: { label: 'VTP',       description: 'VT Provider',           icon: GraduationCap },
-  headmaster:                  { label: 'Principle',  description: 'Principle',           icon: Landmark },
+  headmaster:                  { label: 'Principal',  description: 'School Principal',     icon: Landmark },
   deo:                         { label: 'DEO',        description: 'District Edu. Officer', icon: Users },
 };
 

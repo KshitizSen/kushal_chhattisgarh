@@ -7,6 +7,7 @@ import Card from '../../components/common/Card';
 import Loader from '../../components/common/Loader';
 import DismissibleNotice from '../../components/common/DismissibleNotice';
 import VtSummaryCards, { EMPTY_SUMMARY } from '../../components/dashboard/VtSummaryCards';
+import DashboardAttendanceCharts from '../../components/dashboard/DashboardAttendanceCharts';
 
 const initialCounts = { total_schools: 0, total_vts: 0, total_trades: 0, vt_summary: EMPTY_SUMMARY };
 
@@ -66,6 +67,13 @@ const VTPDashboard = () => {
     </div>
 
     <VtSummaryCards summary={counts.vt_summary} loading={loading} />
+
+    <DashboardAttendanceCharts
+      endpoint="/vtp/attendance-status"
+      summary={counts.vt_summary}
+      groupBy="school"
+      enabled={!loading}
+    />
   </div>;
 };
 

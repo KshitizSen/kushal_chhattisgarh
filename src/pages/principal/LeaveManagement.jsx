@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   CalendarDays,
   CheckCircle,
@@ -759,7 +759,7 @@ const LeaveManagement = () => {
           <div className="p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl">
             <p className="font-medium text-amber-900 dark:text-amber-200">Approve cancellation for this date?</p>
             <p className="text-sm text-amber-700 dark:text-amber-300 mt-1">
-              Attendance will be enabled only after both Principle and VTP approve.
+              Attendance will be enabled only after both Principal and VTP approve.
             </p>
           </div>
           {selectedLeave && (

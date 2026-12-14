@@ -12,10 +12,21 @@ import ProtectedRoute from './ProtectedRoute';
 import useAuthStore from '../store/authStore';
 
 const AppRouter = () => {
-  const { isAuthenticated, role, initialized } = useAuthStore();
+  const { isAuthenticated, role, initialized, ssoStatus } = useAuthStore();
 
   // Don't render routes until store is hydrated from localStorage
   if (!initialized) return null;
+
+  if (ssoStatus === 'pending') {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-gray-950 px-4 text-white">
+        <div className="text-center" role="status" aria-live="polite">
+          <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-white/20 border-t-violet-400" />
+          <p className="text-sm font-medium text-white/80">Signing you in with VSK SSO…</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     

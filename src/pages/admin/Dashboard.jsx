@@ -10,6 +10,7 @@ import BarChart from '../../components/charts/BarChart';
 import LineChart from '../../components/charts/LineChart';
 import { getAdminDashboardCounts } from '../../services/adminService';
 import VtSummaryCards, { EMPTY_SUMMARY } from '../../components/dashboard/VtSummaryCards';
+import DashboardAttendanceCharts from '../../components/dashboard/DashboardAttendanceCharts';
 
 const defaultDashboardCounts = {
   total_schools: 0,
@@ -25,7 +26,7 @@ const formatCount = (value) => Number(value || 0).toLocaleString('en-IN');
 const AdminDashboard = () => {
   const { user } = useAuth();
   const [dashboardCounts, setDashboardCounts] = useState(defaultDashboardCounts);
-  const [isCountsLoading, setIsCountsLoading] = useState(false);
+  const [isCountsLoading, setIsCountsLoading] = useState(true);
   const [countsError, setCountsError] = useState('');
 
   useEffect(() => {
@@ -77,44 +78,6 @@ const AdminDashboard = () => {
     },
   ], [dashboardCounts, isCountsLoading]);
 
-  // Recent users table data
-  const recentUsers = [
-    { id: 1, name: 'Rajesh Kumar', email: 'rajesh@example.com', role: 'Principal', school: 'Govt. High School', status: 'active', joinDate: '2024-03-15' },
-    { id: 2, name: 'Priya Sharma', email: 'priya@example.com', role: 'VTP', school: 'Skill Development Center', status: 'active', joinDate: '2024-03-10' },
-    { id: 3, name: 'Amit Patel', email: 'amit@example.com', role: 'Admin', school: 'District Office', status: 'inactive', joinDate: '2024-03-05' },
-    { id: 4, name: 'Sneha Verma', email: 'sneha@example.com', role: 'Principal', school: 'Model School', status: 'pending', joinDate: '2024-03-01' },
-    { id: 5, name: 'Vikram Singh', email: 'vikram@example.com', role: 'VTP', school: 'Vocational Institute', status: 'active', joinDate: '2024-02-28' },
-  ];
-
-  // Chart data
-  const enrollmentData = [
-    { month: 'Jan', enrollments: 400, completions: 240 },
-    { month: 'Feb', enrollments: 300, completions: 139 },
-    { month: 'Mar', enrollments: 600, completions: 380 },
-    { month: 'Apr', enrollments: 800, completions: 490 },
-    { month: 'May', enrollments: 500, completions: 380 },
-    { month: 'Jun', enrollments: 700, completions: 430 },
-  ];
-
-  const schoolDistribution = [
-    { district: 'Raipur', schools: 35, students: 4200 },
-    { district: 'Bilaspur', schools: 28, students: 3200 },
-    { district: 'Durg', schools: 22, students: 2800 },
-    { district: 'Korba', schools: 18, students: 2100 },
-    { district: 'Rajnandgaon', schools: 15, students: 1800 },
-  ];
-
-  // Table columns
-  const userColumns = [
-    { key: 'name', label: 'Name', sortable: true },
-    { key: 'email', label: 'Email', sortable: true },
-    { key: 'role', label: 'Role', sortable: true },
-    { key: 'school', label: 'School/Center', sortable: true },
-    { key: 'status', label: 'Status', sortable: true },
-    { key: 'joinDate', label: 'Join Date', sortable: true },
-    { key: 'actions', label: 'Actions', align: 'right' },
-  ];
-
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -157,6 +120,13 @@ const AdminDashboard = () => {
       </StatCardGrid>
 
       <VtSummaryCards summary={dashboardCounts.vt_summary} loading={isCountsLoading} />
+
+      <DashboardAttendanceCharts
+        endpoint="/admin/attendance-status"
+        summary={dashboardCounts.vt_summary}
+        groupBy="district"
+        enabled={!isCountsLoading}
+      />
 
       {/* Charts */}
       {/* <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

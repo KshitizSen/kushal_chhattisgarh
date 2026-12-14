@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   FileText, Download, CheckCircle, XCircle, Clock, AlertCircle, FileSpreadsheet,
   Search, Filter, ShieldCheck, ShieldX, ShieldAlert,
@@ -178,7 +178,7 @@ const MonthlyAttendanceReports = ({ embedded = false }) => {
     const report = approveModal.report;
     if (!report) return;
     if (!hasRequiredApprovals(report)) {
-      toast.error('Principle and DEO approval is required before VTP approval.');
+      toast.error('Principal and DEO approval is required before VTP approval.');
       return;
     }
     setActionLoading(true);
@@ -207,7 +207,7 @@ const MonthlyAttendanceReports = ({ embedded = false }) => {
     const report = rejectModal.report;
     if (!report) return;
     if (!hasRequiredApprovals(report)) {
-      toast.error('Principle and DEO approval is required before VTP rejection.');
+      toast.error('Principal and DEO approval is required before VTP rejection.');
       return;
     }
     setActionLoading(true);
@@ -258,7 +258,7 @@ const MonthlyAttendanceReports = ({ embedded = false }) => {
       render: (_, row) => (
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-1.5">
-            <span className="text-xs text-gray-500 w-8">Principle:</span>
+            <span className="text-xs text-gray-500 w-8">Principal:</span>
             <ApprovalPill status={row.hm_approval_status} />
             <ApprovalSourceBadge type={row.hm_approval_type} />
           </div>
@@ -322,7 +322,7 @@ const MonthlyAttendanceReports = ({ embedded = false }) => {
                 )}
                 {!upstreamApproved && (
                   <p className="max-w-36 text-xs leading-4 text-amber-600 dark:text-amber-400">
-                    Principle and DEO approval required.
+                    Principal and DEO approval required.
                   </p>
                 )}
               </>
@@ -423,7 +423,7 @@ const MonthlyAttendanceReports = ({ embedded = false }) => {
         <DismissibleNotice closeLabel="Dismiss pending report warning">
           <p className="text-yellow-800 dark:text-yellow-200">
             <span className="font-semibold">{counts.pending_my_action}</span> report
-            {counts.pending_my_action !== 1 ? 's have' : ' has'} passed both Principle and DEO approval and need{counts.pending_my_action !== 1 ? '' : 's'} your final VTP approval.
+            {counts.pending_my_action !== 1 ? 's have' : ' has'} passed both Principal and DEO approval and need{counts.pending_my_action !== 1 ? '' : 's'} your final VTP approval.
           </p>
         </DismissibleNotice>
       )}

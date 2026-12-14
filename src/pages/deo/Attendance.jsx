@@ -1,4 +1,4 @@
-﻿/* eslint-disable react-hooks/set-state-in-effect */
+/* eslint-disable react-hooks/set-state-in-effect */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
@@ -1190,8 +1190,8 @@ const Attendance = ({ embedded = false }) => {
                               </p>
                               {!isSchoolActionAllowed(school) && (
                                 <p className="mt-1 text-xs text-yellow-700 dark:text-yellow-300">
-                                  {/* Approve/Reject All tab tak disabled rahega jab tak is school ke sabhi teachers ka Principle Status Approved na ho. */}
-                                  Approve/Reject All will remain disabled until all teachers of this school have Principle Status Approved.
+                                  {/* Approve/Reject All tab tak disabled rahega jab tak is school ke sabhi teachers ka Principal Status Approved na ho. */}
+                                  Approve/Reject All will remain disabled until all teachers of this school have Principal Status Approved.
                                 </p>
                               )}
                             </div>
@@ -1250,7 +1250,7 @@ const Attendance = ({ embedded = false }) => {
                                   </div>
                                   <div className="flex items-center gap-3 sm:ml-auto">
                                     <div className="flex flex-col items-end gap-1">
-                                      <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-500">Principle Status</span>
+                                      <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-500">Principal Status</span>
                                       <StatusPill status={vt.hmApprovalStatus} />
                                     </div>
                                     <div className="flex flex-col items-end gap-1">
@@ -1272,7 +1272,7 @@ const Attendance = ({ embedded = false }) => {
                                             ? 'VT account is not linked'
                                             : normalizeApprovalStatus(vt.hm_approval_status ?? vt.hmApprovalStatus) === 'approved'
                                               ? 'Approve'
-                                              : 'Principle approval pending'
+                                              : 'Principal approval pending'
                                         }
                                         variant="approve"
                                         disabled={normalizeApprovalStatus(vt.hm_approval_status ?? vt.hmApprovalStatus) !== 'approved' || !vt.userId}
@@ -1285,7 +1285,7 @@ const Attendance = ({ embedded = false }) => {
                                             ? 'VT account is not linked'
                                             : normalizeApprovalStatus(vt.hm_approval_status ?? vt.hmApprovalStatus) === 'approved'
                                               ? 'Reject'
-                                              : 'Principle approval pending'
+                                              : 'Principal approval pending'
                                         }
                                         variant="reject"
                                         disabled={normalizeApprovalStatus(vt.hm_approval_status ?? vt.hmApprovalStatus) !== 'approved' || !vt.userId}

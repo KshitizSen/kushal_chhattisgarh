@@ -16,7 +16,7 @@ import ProtectedRoute from './ProtectedRoute';
 import UserGuide from '../pages/common/UserGuide';
 
 const AdminRoutes = () => {
-  const allowedRoles = ['admin'];
+  const allowedRoles = ['admin', 'super_admin'];
 
   return (
     <Routes>

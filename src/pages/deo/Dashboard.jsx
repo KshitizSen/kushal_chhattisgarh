@@ -7,6 +7,7 @@ import {
 import { StatCardGrid } from '../../components/common/Card';
 import api from '../../services/api';
 import VtSummaryCards, { EMPTY_SUMMARY } from '../../components/dashboard/VtSummaryCards';
+import DashboardAttendanceCharts from '../../components/dashboard/DashboardAttendanceCharts';
 
 const initialCounts = {
   schools: 0,
@@ -18,7 +19,7 @@ const initialCounts = {
 
 const DeoDashboard = () => {
   const [counts, setCounts] = useState(initialCounts);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   const fetchDashboardCounts = useCallback(async () => {
@@ -94,6 +95,13 @@ const DeoDashboard = () => {
       </StatCardGrid>
 
       <VtSummaryCards summary={counts.vtSummary} loading={loading} />
+
+      <DashboardAttendanceCharts
+        endpoint="/deo/attendance-status"
+        summary={counts.vtSummary}
+        groupBy="block"
+        enabled={!loading}
+      />
     </div>
   );
 };

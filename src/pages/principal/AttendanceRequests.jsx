@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   CalendarDays,
   CheckCircle,
@@ -289,7 +289,7 @@ const AttendanceRequests = ({ initialTab = 'onduty', hideTabs = false }) => {
     },
     {
       key: 'hm_status',
-      header: 'Principle Status',
+      header: 'Principal Status',
       render: (_, row) => <div className="flex flex-col items-start gap-1"><StatusBadge status={row.hm_status || row.status || 'pending'} /><ApprovalSourceBadge type={row.hm_approval_type} /></div>,
     },
     {
