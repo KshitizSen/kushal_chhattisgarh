@@ -5,6 +5,8 @@ const SSO_CLIENT_ID = String(import.meta.env.VITE_VSK_SSO_CLIENT_ID || '').trim(
 const REDIRECT_URI = String(import.meta.env.VITE_VSK_SSO_REDIRECT_URI || '').trim()
   || (typeof window !== 'undefined' ? `${window.location.origin}/vtp/` : '');
 const STATE_KEY = 'vskSsoState';
+// Set once per browser tab session so a visitor with no VSK sign-in is asked at most once, never in a loop.
+const AUTO_TRIED_KEY = 'vskSsoAutoTried';
 const LOCAL_API_URL = String(import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api').trim().replace(/\/+$/, '');
 
 export const isVskSsoConfigured = Boolean(SSO_BASE_URL && SSO_CLIENT_ID && REDIRECT_URI);
@@ -110,9 +112,8 @@ const handleSsoCallback = async () => {
     throw new Error('SSO response could not be verified. Please try again.');
   }
   if (idpError) {
-    if (idpError === 'login_required') {
-      throw Object.assign(new Error('No active VSK SSO session was found. Sign in to a VSK portal, then retry.'), { code: 'SSO_LOGIN_REQUIRED' });
-    }
+    // The browser has no VSK sign-in: show the normal login form, no message.
+    if (idpError === 'login_required') return false;
     throw new Error('VSK SSO could not sign you in. Please try again.');
   }
 
@@ -129,6 +130,13 @@ export const startVskSsoBootstrap = async () => {
 
   const params = new URLSearchParams(window.location.search);
   if (!params.has('code') && !params.has('error')) {
+    // Not signed in here: pick up a VSK sign-in this browser already has (attendance dashboard or any
+    // other VSK portal). The IdP answers with ?code=... or ?error=login_required.
+    if (isVskSsoConfigured && !store.isAuthenticated && !window.sessionStorage.getItem(AUTO_TRIED_KEY)) {
+      window.sessionStorage.setItem(AUTO_TRIED_KEY, '1');
+      beginVskSsoLogin();
+      return;
+    }
     store.setSsoStatus('ready');
     return;
   }
@@ -140,11 +148,8 @@ export const startVskSsoBootstrap = async () => {
 
   store.setSsoStatus('pending');
   try {
-    const handled = await handleSsoCallback();
-    if (handled) {
-      store.setSsoStatus('ready');
-      return;
-    }
+    await handleSsoCallback();
+    store.setSsoStatus('ready');
   } catch (error) {
     store.setSsoStatus('ready', error.message || 'SSO sign-in failed. Please try again.');
   }

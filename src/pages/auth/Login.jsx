@@ -54,7 +54,6 @@ const Login = () => {
   const selectedRoleId = watch('role_id');
   const selectedRole = roles.find((role) => role.id === selectedRoleId) || null;
   const isVtp = selectedRole?.name === 'vocational_teacher_provider';
-  const isPrincipal = selectedRole?.name === 'headmaster';
 
   useEffect(() => {
     const fetchRoles = async () => {
@@ -134,14 +133,15 @@ const Login = () => {
             <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4">
               <p className="text-sm font-semibold text-white">Sign in with VSK SSO</p>
               <p className="mt-1 text-xs leading-5 text-white/50">
-                Your credentials are verified by the VSK identity provider.
+                Developer, State, District, Block and Headmaster accounts sign in with their VSK username or
+                teacher code. Your role and area come from your VSK account.
               </p>
               {ssoError && <p className="mt-3 text-xs leading-5 text-amber-200" role="alert">{ssoError}</p>}
             </div>
           )}
 
           <AuthInput
-            label={isVtp ? 'Email' : isPrincipal ? 'Teacher Code' : 'Username'}
+            label={isVtp ? 'Email' : 'VSK Username / Teacher Code'}
             type="text"
             icon={Mail}
             error={errors.identifier?.message}
