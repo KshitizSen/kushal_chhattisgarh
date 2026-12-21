@@ -48,13 +48,54 @@ export const beginVskSsoLogin = () => {
   window.location.assign(makeSsoUrl('authorize', { state }));
 };
 
-export const getVskSsoLogoutUrl = () => (
-  isVskSsoConfigured ? makeSsoUrl('logout') : null
-);
+// Shared with every VSK portal on this origin (their services/vskSso.js): the value
+// changes on every VSK sign-in and sign-out, and older sessions are dropped.
+const EPOCH_KEY = 'vsk_sso_epoch';
+const OWN_KEY = `${EPOCH_KEY}:${SSO_CLIENT_ID}`;
+// Set before leaving for bind/logout and announced on the way back, so other
+// portals react only after the sign-in server has finished.
+const PENDING_KEY = 'vskSsoPending';
+const newEpoch = () => `${Date.now()}-${Math.random()}`;
 
-export const getVskSsoBindUrl = (code) => (
-  isVskSsoConfigured && code ? makeSsoUrl('bind', { code }) : null
-);
+const announcePending = () => {
+  const pending = window.sessionStorage.getItem(PENDING_KEY);
+  if (!pending) return;
+  window.sessionStorage.removeItem(PENDING_KEY);
+  const epoch = newEpoch();
+  if (pending === 'bind') window.localStorage.setItem(OWN_KEY, epoch);
+  window.localStorage.setItem(EPOCH_KEY, epoch);
+};
+
+const join = () => {
+  if (!window.localStorage.getItem(EPOCH_KEY)) window.localStorage.setItem(EPOCH_KEY, newEpoch());
+  window.localStorage.setItem(OWN_KEY, window.localStorage.getItem(EPOCH_KEY));
+};
+
+const isStale = () => {
+  const mine = window.localStorage.getItem(OWN_KEY);
+  // Only VSK accounts follow the shared sign-in; local VTP accounts are left alone.
+  return useAuthStore.getState().user?.auth_method === 'sso' && Boolean(mine) && mine !== window.localStorage.getItem(EPOCH_KEY);
+};
+
+const dropSession = () => {
+  window.localStorage.removeItem(OWN_KEY);
+  window.sessionStorage.removeItem(AUTO_TRIED_KEY);
+  useAuthStore.getState().logout();
+};
+
+export const getVskSsoLogoutUrl = () => {
+  if (!isVskSsoConfigured) return null;
+  window.localStorage.removeItem(OWN_KEY);
+  window.sessionStorage.setItem(PENDING_KEY, 'logout');
+  window.sessionStorage.setItem(AUTO_TRIED_KEY, '1');
+  return makeSsoUrl('logout');
+};
+
+export const getVskSsoBindUrl = (code) => {
+  if (!isVskSsoConfigured || !code) return null;
+  window.sessionStorage.setItem(PENDING_KEY, 'bind');
+  return makeSsoUrl('bind', { code });
+};
 
 const cleanCallbackUrl = () => {
   window.history.replaceState(window.history.state, document.title, `${window.location.pathname}${window.location.hash}`);
@@ -95,6 +136,7 @@ const exchangeCode = async (code) => {
     throw error;
   }
   useAuthStore.getState().login(toLoggedInUser(result));
+  join();
 };
 
 const handleSsoCallback = async () => {
@@ -122,6 +164,15 @@ const handleSsoCallback = async () => {
 };
 
 export const startVskSsoBootstrap = async () => {
+  if (isVskSsoConfigured) {
+    announcePending();
+    if (isStale()) dropSession();
+    window.addEventListener('storage', (event) => {
+      if (event.key !== EPOCH_KEY || !isStale()) return;
+      dropSession();
+      window.location.reload();
+    });
+  }
   const store = useAuthStore.getState();
   if (store.user?.auth_method === 'sso' || store.role === 'vtp') {
     store.setSsoStatus('ready');
