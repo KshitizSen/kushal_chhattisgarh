@@ -11,6 +11,7 @@ import LineChart from '../../components/charts/LineChart';
 import { getAdminDashboardCounts } from '../../services/adminService';
 import VtSummaryCards, { EMPTY_SUMMARY } from '../../components/dashboard/VtSummaryCards';
 import DashboardAttendanceCharts from '../../components/dashboard/DashboardAttendanceCharts';
+import VtLoginApprovalPanel from '../../components/dashboard/VtLoginApprovalPanel';
 
 const defaultDashboardCounts = {
   total_schools: 0,
@@ -118,6 +119,8 @@ const AdminDashboard = () => {
           </Link>
         ))}
       </StatCardGrid>
+
+      <VtLoginApprovalPanel role="admin" />
 
       <VtSummaryCards summary={dashboardCounts.vt_summary} loading={isCountsLoading} />
 

@@ -8,6 +8,7 @@ import { StatCardGrid } from '../../components/common/Card';
 import api from '../../services/api';
 import VtSummaryCards, { EMPTY_SUMMARY } from '../../components/dashboard/VtSummaryCards';
 import DashboardAttendanceCharts from '../../components/dashboard/DashboardAttendanceCharts';
+import VtLoginApprovalPanel from '../../components/dashboard/VtLoginApprovalPanel';
 
 const initialCounts = {
   schools: 0,
@@ -93,6 +94,8 @@ const DeoDashboard = () => {
           </div>
         ))}
       </StatCardGrid>
+
+      <VtLoginApprovalPanel role="deo" />
 
       <VtSummaryCards summary={counts.vtSummary} loading={loading} />
 
