@@ -6,7 +6,6 @@ import {
   BookOpen,
   Sparkles,
 } from 'lucide-react';
-import vtpIcon from '../../assets/images/cglogo.png';
 
 const features = [
   {
@@ -28,7 +27,7 @@ const features = [
 
 const AuthLayout = ({ children }) => {
   return (
-    <div className="min-h-screen flex auth-bg-premium">
+    <div className="auth-bg-premium flex min-h-screen min-h-[100dvh] w-full">
       {/* Animated mesh background */}
       <div className="auth-mesh-bg" aria-hidden="true" />
 
@@ -42,7 +41,7 @@ const AuthLayout = ({ children }) => {
       <div className="auth-noise" aria-hidden="true" />
 
       {/* ─── Left Branding Panel ─── */}
-      <div className="hidden lg:flex lg:w-[520px] xl:w-[580px] 2xl:w-[640px] flex-col justify-between p-10 xl:p-12 relative z-10">
+      <div className="relative z-10 hidden flex-none flex-col justify-between p-8 lg:flex lg:w-[clamp(400px,44vw,540px)] xl:p-10 2xl:w-[580px] 2xl:p-12">
         {/* Logo + Title */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -138,25 +137,25 @@ const AuthLayout = ({ children }) => {
       </div>
 
       {/* ─── Divider ─── */}
-      <div className="hidden lg:block w-px bg-gradient-to-b from-transparent via-white/10 to-transparent my-8" />
+      <div className="my-8 hidden w-px flex-none bg-gradient-to-b from-transparent via-white/10 to-transparent lg:block" />
 
       {/* ─── Right Form Panel ─── */}
-      <div className="flex-1 flex items-center justify-center p-4 sm:p-6 md:p-8 relative z-10">
-        <div className="w-full max-w-[440px]">
+      <main className="auth-form-panel relative z-10 flex min-w-0 flex-1 justify-center px-4 py-5 sm:px-6 sm:py-8 md:px-8">
+        <div className="my-auto w-full max-w-[440px]">
           {/* Mobile branding (hidden on lg+) */}
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="lg:hidden text-center mb-8"
+            className="mb-5 text-center sm:mb-8 lg:hidden"
           >
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500/90 to-indigo-600/90 mb-4 shadow-glow-violet ring-4 ring-violet-500/10">
-              <School className="w-8 h-8 text-white" />
+            <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/90 to-indigo-600/90 shadow-glow-violet ring-4 ring-violet-500/10 sm:mb-4 sm:h-16 sm:w-16 sm:rounded-2xl">
+              <School className="h-6 w-6 text-white sm:h-8 sm:w-8" />
             </div>
-            <h1 className="text-2xl font-heading font-bold text-white tracking-tight">
+            <h1 className="font-heading text-xl font-bold tracking-tight text-white sm:text-2xl">
               Kushal Chhattisgarh
             </h1>
-            <p className="text-sm text-white/40 mt-1.5 font-medium">
+            <p className="mt-1 text-xs font-medium text-white/40 sm:mt-1.5 sm:text-sm">
               Vocational Education Management System
             </p>
           </motion.div>
@@ -164,14 +163,14 @@ const AuthLayout = ({ children }) => {
           {children}
 
           {/* Mobile footer */}
-          <div className="lg:hidden mt-8 text-center">
-            <p className="text-xs text-white/25 font-medium">
+          <div className="mt-6 px-2 pb-[env(safe-area-inset-bottom)] text-center sm:mt-8 lg:hidden">
+            <p className="text-[11px] font-medium leading-relaxed text-white/25 sm:text-xs">
               © {new Date().getFullYear()} Dept. of Skill Development, Govt.
               of Chhattisgarh
             </p>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 };

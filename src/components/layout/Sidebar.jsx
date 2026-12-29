@@ -21,6 +21,10 @@ import {
   MapPinCheck,
   CircleHelp,
   Play,
+  CalendarDays,
+  CalendarOff,
+  ClipboardPen,
+  UserRound,
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
@@ -51,7 +55,7 @@ const Sidebar = ({ collapsed = false, onToggleCollapse, onClose }) => {
   const location = useLocation();
   const { user, logout } = useAuth();
   const dashboardPath = user?.role ? `/${user.role}/dashboard` : '/';
-  const guideRole = user?.role === 'vocational_teacher_provider' ? 'vtp' : user?.role;
+  const guideRole = user?.role === 'vocational_teacher_provider' ? 'vtp' : user?.role === 'vt' ? null : user?.role; // No guide page for VT
   const guidePath = guideRole ? `/${guideRole}/guide` : '/';
 
   // Role-specific navigation items
@@ -159,7 +163,34 @@ const Sidebar = ({ collapsed = false, onToggleCollapse, onClose }) => {
       },
     ];
 
+    const vtItems = [
+      {
+        title: 'Overview',
+        items: [
+          { path: '/vt/dashboard', label: 'Dashboard', icon: <LayoutDashboard className="h-5 w-5" /> },
+          { path: '/vt/daily-report', label: 'Daily Report', icon: <Clock3 className="h-5 w-5" /> },
+          { path: '/vt/calendar', label: 'Calendar', icon: <CalendarDays className="h-5 w-5" /> },
+        ],
+      },
+      {
+        title: 'Requests',
+        items: [
+          { path: '/vt/leave', label: 'Leave', icon: <CalendarOff className="h-5 w-5" /> },
+          { path: '/vt/on-duty', label: 'On Duty', icon: <Briefcase className="h-5 w-5" /> },
+          { path: '/vt/regularization', label: 'Request Form', icon: <ClipboardPen className="h-5 w-5" /> },
+        ],
+      },
+      {
+        title: 'Account',
+        items: [
+          { path: '/vt/profile', label: 'Profile', icon: <UserRound className="h-5 w-5" /> },
+        ],
+      },
+    ];
+
     switch (user?.role) {
+      case 'vt':
+        return vtItems;
       case 'admin':
         return adminItems;
       case 'vtp':

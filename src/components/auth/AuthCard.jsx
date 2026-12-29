@@ -15,15 +15,15 @@ const AuthCard = ({ title, subtitle, children, footer }) => {
 
       {/* Header */}
       {(title || subtitle) && (
-        <div className="mb-8 flex items-start justify-between gap-4">
-          <div>
+        <div className="mb-6 flex items-start justify-between gap-3 sm:mb-8 sm:gap-4">
+          <div className="min-w-0">
             {title && (
-              <h2 className="text-[1.65rem] font-heading font-bold text-white tracking-tight leading-tight">
+              <h2 className="font-heading text-[1.4rem] font-bold leading-tight tracking-tight text-white sm:text-[1.65rem]">
                 {title}
               </h2>
             )}
             {subtitle && (
-              <p className="text-sm text-white/40 mt-2.5 leading-relaxed font-medium">
+              <p className="mt-2 text-xs font-medium leading-relaxed text-white/40 sm:mt-2.5 sm:text-sm">
                 {subtitle}
               </p>
             )}
@@ -35,7 +35,7 @@ const AuthCard = ({ title, subtitle, children, footer }) => {
               duration: 4,
               ease: 'easeInOut',
             }}
-            className="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 rounded-1xl overflow-hidden shadow-glow-violet bg-white/[0.06] ring-2 ring-white/[0.08]"
+            className="h-12 w-12 flex-shrink-0 overflow-hidden rounded-xl bg-white/[0.06] shadow-glow-violet ring-2 ring-white/[0.08] sm:h-16 sm:w-16"
           >
             <img
               src={vtpIcon}

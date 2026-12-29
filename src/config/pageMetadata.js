@@ -47,6 +47,14 @@ const pageMetadata = [
   { path: '/deo/vt-teachers', title: 'VT Teachers', description: 'View vocational teachers in your district.' },
   { path: '/deo/vtps', title: 'VTP List', description: 'View vocational training providers in your district.' },
   { path: '/deo/dashboard', title: 'DEO Dashboard', description: 'District-level overview of vocational training operations.' },
+
+  { path: '/vt/dashboard', title: 'Vocational Trainer Portal', description: "Today's attendance and requests." },
+  { path: '/vt/daily-report', title: 'Daily Report', description: 'Day-wise check-in, check-out and working hours.' },
+  { path: '/vt/calendar', title: 'Calendar', description: 'Month view of your attendance, leave and holidays.' },
+  { path: '/vt/leave', title: 'Leave Applications', description: 'Apply for leave and track HM and VTP approval.' },
+  { path: '/vt/on-duty', title: 'On Duty Requests', description: 'Apply for on duty and track HM and VTP approval.' },
+  { path: '/vt/regularization', title: 'Regularization Form', description: 'Request correction of a missed attendance.' },
+  { path: '/vt/profile', title: 'Profile', description: 'Your personal, school and trade details.' },
 ];
 
 export const getPageMetadata = (pathname, user) => {

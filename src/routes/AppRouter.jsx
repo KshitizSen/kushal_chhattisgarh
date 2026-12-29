@@ -8,6 +8,9 @@ import AdminRoutes from './AdminRoutes';
 import VTPRoutes from './VTPRoutes';
 import PrincipalRoutes from './PrincipalRoutes';
 import DEORoutes from './DEORoutes';
+import VTRoutes from './VTRoutes';
+import VtLogin from '../pages/vt/Login';
+import VtRegister from '../pages/vt/Register';
 import ProtectedRoute from './ProtectedRoute';
 import useAuthStore from '../store/authStore';
 
@@ -38,6 +41,14 @@ const AppRouter = () => {
         />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route
+          path="/vt/login"
+          element={isAuthenticated ? <Navigate to={`/${role}/dashboard`} replace /> : <VtLogin />}
+        />
+        <Route
+          path="/vt/register"
+          element={isAuthenticated ? <Navigate to={`/${role}/dashboard`} replace /> : <VtRegister />}
+        />
 
         {/* Protected Routes */}
         <Route
@@ -53,6 +64,7 @@ const AppRouter = () => {
           <Route path="vtp/*" element={<VTPRoutes />} />
           <Route path="principal/*" element={<PrincipalRoutes />} />
           <Route path="deo/*" element={<DEORoutes />} />
+          <Route path="vt/*" element={<VTRoutes />} />
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Route>
 

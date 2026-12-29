@@ -128,9 +128,9 @@ const Login = () => {
   return (
     <AuthLayout>
       <AuthCard title="Welcome back" subtitle="Sign in to your account to continue managing the platform">
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 sm:space-y-5" noValidate>
           {!isVtp && (
-            <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4">
+            <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-3 sm:p-4">
               <p className="text-sm font-semibold text-white">Sign in with VSK SSO</p>
               <p className="mt-1 text-xs leading-5 text-white/50">
                 Developer, State, District, Block and Headmaster accounts sign in with their VSK username or
@@ -182,7 +182,7 @@ const Login = () => {
           />
 
           {isVtp && (
-            <div className="flex items-center justify-between pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <label className="group flex cursor-pointer items-center gap-2.5">
                 <input type="checkbox" className="auth-checkbox" />
                 <span className="text-xs font-medium text-white/40 transition-colors group-hover:text-white/55">Remember me</span>

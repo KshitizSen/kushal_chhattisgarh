@@ -123,7 +123,9 @@ const handleSsoCallback = async () => {
 
 export const startVskSsoBootstrap = async () => {
   const store = useAuthStore.getState();
-  if (store.user?.auth_method === 'sso' || store.role === 'vtp') {
+  // Vocational Trainers use their own login page (/vt/login), not VSK SSO.
+  const isVtPage = /^\/vtp\/vt(\/|$)/.test(window.location.pathname);
+  if (store.user?.auth_method === 'sso' || store.role === 'vtp' || store.role === 'vt' || isVtPage) {
     store.setSsoStatus('ready');
     return;
   }
