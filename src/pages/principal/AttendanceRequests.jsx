@@ -235,9 +235,6 @@ const AttendanceRequests = ({ initialTab = 'onduty', hideTabs = false }) => {
         const phone = row.vt_phone || row.mobile || '—';
         return (
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 font-semibold flex-shrink-0">
-              {name.charAt(0) || '?'}
-            </div>
             <div>
               <p className="font-medium text-gray-900 dark:text-white">{name}</p>
               <p className="text-xs font-semibold text-primary-600">{row.teacher_code || '—'}</p>

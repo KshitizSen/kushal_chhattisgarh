@@ -1,21 +1,22 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Search, School, MapPin, Phone } from 'lucide-react';
+import { MapPin, Rows3, School, Search } from 'lucide-react';
 import toast from 'react-hot-toast';
 import Input from '../../components/common/Input';
 import Table from '../../components/common/Table';
-import Card from '../../components/common/Card';
+import Card, { CardTitle } from '../../components/common/Card';
+import { SchoolScene } from '../../components/common/Illustrations';
 import Pagination from '../../components/common/Pagination';
 import api from '../../services/api';
 import { getAdminSchools } from '../../services/adminService';
 import { getSerialNumber } from '../../utils/paginationUtils';
 
-const PAGE_SIZE_OPTIONS = [10, 15, 30, 50];
+const PAGE_SIZE_OPTIONS = [5, 10, 15, 30, 50];
 const displayValue = (value) => (value === null || value === undefined || value === '' ? 'N/A' : value);
 
 const ManageSchools = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const [pageSize, setPageSize] = useState(5);
   const [selectedDistrict, setSelectedDistrict] = useState('');
   const [selectedBlock, setSelectedBlock] = useState('');
   const [selectedCluster, setSelectedCluster] = useState('');
@@ -99,9 +100,9 @@ const ManageSchools = () => {
   }, [currentPage, pageSize, searchQuery, selectedDistrict, selectedBlock, selectedCluster]);
 
   const columns = useMemo(() => [
-    { key: 'school_name', label: 'Se no' },
+    { key: 'serial', label: 'Sr. No.' },
     { key: 'udise_sch_code', label: 'UDISE' },
-    { key: 'school_name', label: 'School', width: '70%' },
+    { key: 'school_name', label: 'School Name', width: '32%' },
     // { key: 'edu_state_name', label: 'State' },
     { key: 'district_name', label: 'District' },
     { key: 'block_name', label: 'Block' },
@@ -121,59 +122,48 @@ const ManageSchools = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-        <Card variant="filled" padding="md">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-lg text-gray-500 dark:text-gray-400">Total VT Schools</p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">{pagination.total}</p>
-            </div>
-            <School className="h-8 w-8 text-primary-500" />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <Card variant="elevated" padding="none" className="relative overflow-hidden bg-gradient-to-r from-primary-50 to-primary-100 sm:col-span-2 dark:from-gray-900 dark:to-primary-900/40">
+          <div className="relative z-10 p-5">
+            <p className="text-lg font-medium text-gray-700 dark:text-gray-300">Total VT Schools</p>
+            <p className="mt-1 text-4xl font-bold text-primary-600 dark:text-primary-300">{Number(pagination.total).toLocaleString('en-IN')}</p>
           </div>
+          <SchoolScene className="absolute bottom-0 right-0 hidden h-[95%] min-[420px]:block" />
         </Card>
-        <Card variant="filled" padding="md">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-lg text-gray-500 dark:text-gray-400">Current Page</p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">{currentPage}</p>
+        {[
+          { label: 'Current Page', value: currentPage, icon: <MapPin className="h-8 w-8 text-primary-600 dark:text-primary-400" /> },
+          { label: 'Page Size', value: pageSize, icon: <Rows3 className="h-8 w-8 text-success-600 dark:text-success-400" /> },
+        ].map(({ label, value, icon }) => (
+          <Card key={label} variant="elevated" padding="lg">
+            <div className="flex h-full items-center justify-between">
+              <div>
+                <p className="text-lg font-medium text-gray-700 dark:text-gray-300">{label}</p>
+                <p className="mt-1 text-3xl font-bold text-gray-900 dark:text-white">{value}</p>
+              </div>
+              {icon}
             </div>
-            <MapPin className="h-8 w-8 text-accent-500" />
-          </div>
-        </Card>
-        <Card variant="filled" padding="md">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-lg text-gray-500 dark:text-gray-400">Page Size</p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">{pageSize}</p>
-            </div>
-            <Phone className="h-8 w-8 text-success-500" />
-          </div>
-        </Card>
+          </Card>
+        ))}
       </div>
 
-      <Card padding="md">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <Card variant="elevated" padding="lg">
+        <CardTitle className="flex items-center gap-3">
+          <School className="h-7 w-7 text-gray-600 dark:text-gray-300" />
+          School Directory
+        </CardTitle>
+        <div className="mb-5 mt-4 grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)]">
           <Input
-            placeholder="Search by school, UDISE, district, or block..."
+            aria-label="Search schools"
+            placeholder="Search by school or UDISE ..."
             leftIcon={<Search className="h-4 w-4" />}
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
           />
           <select
-            value={pageSize}
-            onChange={(event) => setPageSize(Number(event.target.value))}
-            className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-gray-700 focus:ring-2 focus:ring-primary-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300"
-          >
-            {PAGE_SIZE_OPTIONS.map((size) => (
-              <option key={size} value={size}>{size} / page</option>
-            ))}
-          </select>
-        </div>
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <select
+            aria-label="District"
             value={selectedDistrict}
             onChange={(event) => setSelectedDistrict(event.target.value)}
-            className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 focus:ring-2 focus:ring-primary-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300"
+            className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 sm:text-base"
           >
             <option value="">All Districts</option>
             {districts.map((district) => (
@@ -181,10 +171,11 @@ const ManageSchools = () => {
             ))}
           </select>
           <select
+            aria-label="Block"
             value={selectedBlock}
             onChange={(event) => setSelectedBlock(event.target.value)}
             disabled={!selectedDistrict}
-            className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 focus:ring-2 focus:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300"
+            className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 sm:text-base disabled:cursor-not-allowed disabled:opacity-60"
           >
             <option value="">All Blocks</option>
             {blocks.map((block) => (
@@ -192,9 +183,7 @@ const ManageSchools = () => {
             ))}
           </select>
         </div>
-      </Card>
 
-      <Card padding="none">
         {isLoading ? (
           <div className="py-12 text-center text-gray-500 dark:text-gray-400">Loading schools...</div>
         ) : (
@@ -202,7 +191,7 @@ const ManageSchools = () => {
             columns={columns}
             data={schools}
             renderRow={(school, index) => (
-              <tr key={school.id || school.udise_sch_code} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
+              <tr key={school.id || school.udise_sch_code} className="text-gray-700 transition-colors hover:bg-primary-50 dark:text-gray-300 dark:hover:bg-gray-800/50">
                 <td className="px-4 py-3">
                   <p className="font-medium text-gray-900 dark:text-white">{getSerialNumber(index, currentPage, pageSize)}</p>
                 </td>
@@ -237,15 +226,19 @@ const ManageSchools = () => {
             )}
           />
         )}
-      </Card>
 
-      <Pagination
-        currentPage={currentPage}
-        totalPages={pagination.totalPages}
-        totalItems={pagination.total}
-        pageSize={pageSize}
-        onPageChange={setCurrentPage}
-      />
+        <div className="mt-5">
+          <Pagination
+            currentPage={currentPage}
+            totalPages={pagination.totalPages}
+            totalItems={pagination.total}
+            pageSize={pageSize}
+            onPageChange={setCurrentPage}
+            pageSizeOptions={PAGE_SIZE_OPTIONS}
+            onPageSizeChange={setPageSize}
+          />
+        </div>
+      </Card>
     </div>
   );
 };

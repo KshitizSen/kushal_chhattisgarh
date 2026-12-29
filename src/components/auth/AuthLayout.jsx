@@ -90,8 +90,8 @@ const AuthLayout = ({ children }) => {
 
           {/* Decorative divider */}
           <div className="flex items-center gap-3">
-            <div className="h-px flex-1 bg-gradient-to-r from-violet-500/30 via-indigo-500/20 to-transparent" />
-            <div className="w-1.5 h-1.5 rounded-full bg-violet-400/50" />
+            <div className="h-px flex-1 bg-gradient-to-r from-primary-500/30 via-primary-500/20 to-transparent" />
+            <div className="w-1.5 h-1.5 rounded-full bg-primary-400/50" />
             <div className="h-px w-12 bg-gradient-to-r from-transparent to-cyan-500/20" />
           </div>
 
@@ -106,7 +106,7 @@ const AuthLayout = ({ children }) => {
                 className="flex items-center gap-3.5 group"
               >
                 <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/[0.08] flex items-center justify-center flex-shrink-0 group-hover:bg-white/[0.1] group-hover:border-white/[0.14] transition-all duration-300">
-                  <feature.icon className="w-[18px] h-[18px] text-violet-400/80 group-hover:text-violet-300 transition-colors" />
+                  <feature.icon className="w-[18px] h-[18px] text-primary-400/80 group-hover:text-primary-300 transition-colors" />
                 </div>
                 <div>
                   <p className="text-[13px] font-semibold text-white/85 group-hover:text-white transition-colors">
@@ -149,7 +149,7 @@ const AuthLayout = ({ children }) => {
             transition={{ duration: 0.5 }}
             className="mb-5 text-center sm:mb-8 lg:hidden"
           >
-            <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/90 to-indigo-600/90 shadow-glow-violet ring-4 ring-violet-500/10 sm:mb-4 sm:h-16 sm:w-16 sm:rounded-2xl">
+            <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500/90 to-primary-600/90 shadow-glow-primary ring-4 ring-primary-500/10 sm:mb-4 sm:h-16 sm:w-16 sm:rounded-2xl">
               <School className="h-6 w-6 text-white sm:h-8 sm:w-8" />
             </div>
             <h1 className="font-heading text-xl font-bold tracking-tight text-white sm:text-2xl">

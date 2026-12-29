@@ -333,9 +333,6 @@ const ManageRoles = () => {
                 <tr key={role.id} className="border-b border-gray-200/70 last:border-b-0 hover:bg-gray-50/70 dark:border-gray-800 dark:hover:bg-gray-800/40">
                   <td className="px-5 py-4">
                     <div className="flex items-start gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-50 text-primary-600 dark:bg-primary-900/25 dark:text-primary-300">
-                        <ShieldCheck className="h-5 w-5" />
-                      </div>
                       <div className="min-w-0">
                         <p className="font-medium text-gray-950 dark:text-white">{role.name}</p>
                         <p className="text-sm text-gray-500 dark:text-gray-400">

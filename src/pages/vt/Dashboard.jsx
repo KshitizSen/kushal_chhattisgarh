@@ -147,8 +147,8 @@ const Dashboard = () => {
         </Card>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <StatCard title="Present this month" value={present} icon={<UserCheck className="h-6 w-6" />} />
-          <StatCard title="Absent this month" value={absent} icon={<UserX className="h-6 w-6" />} />
+          <StatCard tone="green" title="Present this month" value={present} icon={<UserCheck className="h-6 w-6" />} />
+          <StatCard tone="red" title="Absent this month" value={absent} icon={<UserX className="h-6 w-6" />} />
           <StatCard title="Attendance rate" value={`${rate}%`} icon={<Percent className="h-6 w-6" />} />
         </div>
 

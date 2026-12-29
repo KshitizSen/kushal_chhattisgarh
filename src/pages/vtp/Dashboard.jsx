@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BriefcaseBusiness, School } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../services/api';
-import Card from '../../components/common/Card';
+import { StatCard } from '../../components/common/Card';
+import { BooksArt, SchoolArt } from '../../components/common/Illustrations';
 import Loader from '../../components/common/Loader';
 import DismissibleNotice from '../../components/common/DismissibleNotice';
 import VtSummaryCards, { EMPTY_SUMMARY } from '../../components/dashboard/VtSummaryCards';
@@ -34,8 +34,8 @@ const VTPDashboard = () => {
   }, [fetchCounts]);
 
   const cards = [
-    { title: 'Number of Schools', value: counts.total_schools, Icon: School, color: 'text-blue-600', background: 'bg-blue-100 dark:bg-blue-900/30', to: '/vtp/schools' },
-    { title: 'Number of Trades', value: counts.total_trades, Icon: BriefcaseBusiness, color: 'text-violet-600', background: 'bg-violet-100 dark:bg-violet-900/30', to: '/vtp/trades' },
+    { title: 'Number of Schools', value: counts.total_schools, art: <SchoolArt />, tone: 'blue', to: '/vtp/schools' },
+    { title: 'Number of Trades', value: counts.total_trades, art: <BooksArt />, tone: 'orange', to: '/vtp/trades' },
   ];
 
   if (loading && !counts.total_schools && !counts.total_vts && !counts.total_trades) {
@@ -55,15 +55,11 @@ const VTPDashboard = () => {
     </DismissibleNotice>
 
     <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-      {cards.map(({ title, value, Icon, color, background, to }) => <Link key={title} to={to} className="block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-primary-500"><Card variant="elevated">
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <p className="text-lg font-medium text-gray-500 dark:text-gray-400">{title}</p>
-            <p className="mt-2 text-3xl font-bold text-gray-900 dark:text-white">{Number(value || 0).toLocaleString('en-IN')}</p>
-          </div>
-          <div className={`rounded-2xl p-4 ${background}`}><Icon className={`h-7 w-7 ${color}`} /></div>
-        </div>
-      </Card></Link>)}
+      {cards.map(({ title, value, art, tone, to }) => (
+        <Link key={title} to={to} className="block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+          <StatCard title={title} value={Number(value || 0).toLocaleString('en-IN')} art={art} tone={tone} />
+        </Link>
+      ))}
     </div>
 
     <VtSummaryCards summary={counts.vt_summary} loading={loading} />

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AlertCircle, BookOpen, Building2, Calendar, Download, MoreVertical, School, ShieldCheck, Users } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import Card, { StatCard, StatCardGrid } from '../../components/common/Card';
+import { BooksArt, PeopleArt, SchoolArt, ShieldArt } from '../../components/common/Illustrations';
 import Table from '../../components/common/Table';
 import Badge, { StatusBadge } from '../../components/common/Badge';
 import Button from '../../components/common/Button';
@@ -52,29 +53,29 @@ const AdminDashboard = () => {
     {
       title: 'Total Schools',
       value: isCountsLoading ? '...' : formatCount(dashboardCounts.total_schools),
-      icon: <School className="w-6 h-6" />,
-      description: 'VT enabled schools',
+      art: <SchoolArt />,
+      tone: 'blue',
       to: '/admin/manage-schools',
     },
     {
       title: 'Total VC',
       value: isCountsLoading ? '...' : formatCount(dashboardCounts.total_vc),
-      icon: <Building2 className="w-6 h-6" />,
-      description: 'Vocational coordinators',
+      art: <PeopleArt />,
+      tone: 'green',
       to: '/admin/manage-vtp',
     },
     {
       title: 'Total DEO',
       value: isCountsLoading ? '...' : formatCount(dashboardCounts.total_deo),
-      icon: <ShieldCheck className="w-6 h-6" />,
-      description: 'District education officers',
+      art: <ShieldArt />,
+      tone: 'violet',
       to: '/admin/manage-deo',
     },
     {
       title: 'Total Trades',
       value: isCountsLoading ? '...' : formatCount(dashboardCounts.total_trades),
-      icon: <BookOpen className="w-6 h-6" />,
-      description: 'Distinct vocational trades',
+      art: <BooksArt />,
+      tone: 'orange',
       to: '/admin/trades',
     },
   ], [dashboardCounts, isCountsLoading]);

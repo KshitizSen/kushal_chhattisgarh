@@ -35,7 +35,7 @@ const AuthCard = ({ title, subtitle, children, footer }) => {
               duration: 4,
               ease: 'easeInOut',
             }}
-            className="h-12 w-12 flex-shrink-0 overflow-hidden rounded-xl bg-white/[0.06] shadow-glow-violet ring-2 ring-white/[0.08] sm:h-16 sm:w-16"
+            className="h-12 w-12 flex-shrink-0 overflow-hidden rounded-xl bg-white/[0.06] shadow-glow-primary ring-2 ring-white/[0.08] sm:h-16 sm:w-16"
           >
             <img
               src={vtpIcon}

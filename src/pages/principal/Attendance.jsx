@@ -201,9 +201,6 @@ const Attendance = ({ initialTab = 'today', embedded = false }) => {
       header: 'VT Name',
       render: (value, row) => (
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 font-semibold flex-shrink-0">
-            {value?.charAt(0) || '?'}
-          </div>
           <div>
             <p className="font-medium text-gray-900 dark:text-white">{value || '—'}</p>
             <p className="text-xs font-semibold text-primary-600">{row.teacher_code || '—'}</p>

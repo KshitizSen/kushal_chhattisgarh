@@ -66,8 +66,7 @@ const PrincipalDashboard = () => {
       value:   vtLoading ? '…' : vtCounts.pending,
       change:  vtCounts.pending > 0 ? 'Needs action' : 'All clear',
       icon:    <AlertCircle className="h-6 w-6" />,
-      color:   'bg-orange-500',
-      trend:   vtCounts.pending > 0 ? 'up' : 'neutral',
+      tone:    'amber',
       onClick: () => navigate('/principal/teacher-approval'),
     },
     {
@@ -75,8 +74,7 @@ const PrincipalDashboard = () => {
       value:   0,
       change:  'No activities',
       icon:    <BookOpen className="h-6 w-6" />,
-      color:   'bg-purple-500',
-      trend:   'neutral',
+      tone:    'violet',
       onClick: () => navigate('/principal/activities'),
     },
   ];
@@ -122,10 +120,9 @@ const PrincipalDashboard = () => {
             <StatCard
               title={stat.title}
               value={stat.value}
-              change={stat.change}
+              description={stat.change}
               icon={stat.icon}
-              color={stat.color}
-              trend={stat.trend}
+              tone={stat.tone}
             />
           </div>
         ))}

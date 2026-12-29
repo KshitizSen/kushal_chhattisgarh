@@ -169,9 +169,6 @@ const LeaveManagement = () => {
       header: 'VT Name',
       render: (value, row) => (
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-semibold flex-shrink-0">
-            {value?.charAt(0) || '?'}
-          </div>
           <div>
             <p className="font-medium text-gray-900 dark:text-white">{value || '—'}</p>
             <p className="text-xs font-semibold text-primary-600">{row.teacher_code || '—'}</p>
@@ -358,7 +355,7 @@ const LeaveManagement = () => {
         <button
           onClick={() => setActiveTab('requests')}
           className={`px-6 py-2 rounded-lg font-medium transition-all ${activeTab === 'requests'
-            ? 'bg-white dark:bg-gray-700 text-indigo-600 shadow-sm'
+            ? 'bg-white dark:bg-gray-700 text-primary-600 shadow-sm'
             : 'text-gray-600 dark:text-gray-400 hover:text-gray-900'
             }`}
         >
@@ -367,7 +364,7 @@ const LeaveManagement = () => {
         <button
           onClick={() => setActiveTab('balances')}
           className={`px-6 py-2 rounded-lg font-medium transition-all flex items-center gap-2 ${activeTab === 'balances'
-            ? 'bg-white dark:bg-gray-700 text-indigo-600 shadow-sm'
+            ? 'bg-white dark:bg-gray-700 text-primary-600 shadow-sm'
             : 'text-gray-600 dark:text-gray-400 hover:text-gray-900'
             }`}
         >
@@ -394,7 +391,7 @@ const LeaveManagement = () => {
                 <select
                   value={statusFilter}
                   onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-                  className="px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-indigo-500 min-w-[160px]"
+                  className="px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-primary-500 min-w-[160px]"
                 >
                   <option value="">All Status</option>
                   <option value="pending">Pending</option>
@@ -408,7 +405,7 @@ const LeaveManagement = () => {
           <Card variant="elevated">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                <CalendarDays className="h-5 w-5 text-indigo-500" />
+                <CalendarDays className="h-5 w-5 text-primary-500" />
                 Requests Overview
               </h2>
               <Badge variant="primary" outline>
@@ -453,7 +450,7 @@ const LeaveManagement = () => {
                       key={i}
                       onClick={() => setPage(i + 1)}
                       className={`h-8 w-8 rounded-lg text-sm font-medium transition-colors ${page === i + 1
-                        ? 'bg-indigo-600 text-white'
+                        ? 'bg-primary-600 text-white'
                         : 'bg-gray-100 dark:bg-gray-800 text-gray-600 hover:bg-gray-200'
                         }`}
                     >
@@ -479,14 +476,14 @@ const LeaveManagement = () => {
       {activeTab === 'balances' && (
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Card variant="elevated" className="bg-indigo-50 dark:bg-indigo-900/10 border-indigo-100">
+            <Card variant="elevated" className="bg-primary-50 dark:bg-primary-900/10 border-primary-100">
               <div className="flex items-center gap-4">
-                <div className="p-3 bg-indigo-100 dark:bg-indigo-900/30 rounded-xl">
-                  <Wallet className="h-6 w-6 text-indigo-600" />
+                <div className="p-3 bg-primary-100 dark:bg-primary-900/30 rounded-xl">
+                  <Wallet className="h-6 w-6 text-primary-600" />
                 </div>
                 <div>
-                  <p className="text-lg text-indigo-600 font-medium">Total VTs</p>
-                  <p className="text-2xl font-bold text-indigo-900 dark:text-indigo-200">{balanceSummary.totalTeachers || 0}</p>
+                  <p className="text-lg text-primary-600 font-medium">Total VTs</p>
+                  <p className="text-2xl font-bold text-primary-900 dark:text-primary-200">{balanceSummary.totalTeachers || 0}</p>
                 </div>
               </div>
             </Card>
@@ -540,9 +537,6 @@ const LeaveManagement = () => {
                     header: 'VT Name',
                     render: (value, row) => (
                       <div className="flex items-center gap-3 min-w-[160px]">
-                        <div className="h-10 w-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-semibold flex-shrink-0">
-                          {(value || row.vt_name || '?').charAt(0).toUpperCase()}
-                        </div>
                         <div>
                           <p className="font-medium text-gray-900 dark:text-white">{value || row.vt_name || '—'}</p>
                           <p className="text-xs font-semibold text-primary-600">{row.teacherCode || '—'}</p>

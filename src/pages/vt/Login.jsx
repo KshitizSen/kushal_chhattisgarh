@@ -34,14 +34,14 @@ const ApprovalStatus = ({ approval, onBack }) => (
           href={`tel:${approval.vtpMobile}`}
           className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-3 text-sm font-medium text-white/80 transition hover:bg-white/[0.08]"
         >
-          <Phone className="h-4 w-4 text-violet-400" />
+          <Phone className="h-4 w-4 text-primary-400" />
           Contact VTP: {approval.vtpMobile}
         </a>
       )}
       <button
         type="button"
         onClick={onBack}
-        className="flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold text-violet-300 transition hover:text-violet-200"
+        className="flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold text-primary-300 transition hover:text-primary-200"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Login
@@ -131,7 +131,7 @@ const Login = () => {
             <div className="space-y-3 text-xs font-medium text-white/50">
               <p>
                 New to Kushal?{' '}
-                <Link to="/vt/register" className="font-semibold text-violet-300 hover:text-violet-200 hover:underline">Create New Account</Link>
+                <Link to="/vt/register" className="font-semibold text-primary-300 hover:text-primary-200 hover:underline">Create New Account</Link>
               </p>
               <p>
                 <Link to="/login" className="hover:text-white/80 hover:underline">Officer, Headmaster or VTP login</Link>

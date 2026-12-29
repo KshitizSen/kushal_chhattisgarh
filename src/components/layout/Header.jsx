@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Search, Menu, Moon, Sun, User } from 'lucide-react';
+import { Menu, Moon, Sun } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { getPageMetadata } from '../../config/pageMetadata';
+import UserMenu from './UserMenu';
 
 /**
- * Header component with notifications, search, and user menu
+ * Header with the page title, theme switch and account menu
  */
 const Header = ({ onMenuToggle }) => {
   const { user } = useAuth();
@@ -39,10 +40,10 @@ const Header = ({ onMenuToggle }) => {
   };
 
   return (
-    <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/95 px-3 py-2 backdrop-blur-sm dark:border-gray-800 dark:bg-gray-950/95 sm:px-5 lg:px-6">
+    <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/95 px-3 py-2.5 backdrop-blur-sm dark:border-gray-800 dark:bg-gray-950/95 sm:px-5">
       <div className="w-full">
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               onClick={onMenuToggle}
               className="inline-flex rounded-lg border border-gray-200 bg-white p-2 text-gray-600 transition hover:border-gray-300 hover:bg-gray-50 lg:hidden dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-gray-600 dark:hover:bg-gray-800"
@@ -52,29 +53,18 @@ const Header = ({ onMenuToggle }) => {
             </button>
 
             <div className="min-w-0">
-              <h1 className="font-heading text-xl font-semibold leading-6 text-gray-950 dark:text-white">
+              <h1 className="font-heading text-xl font-bold leading-7 text-gray-900 sm:text-2xl dark:text-white">
                 {pageMeta.title}
               </h1>
               {pageMeta.description && (
-                <p className="mt-0.5 block max-w-[55vw] truncate text-xs text-gray-500 dark:text-gray-400 sm:max-w-2xl">
+                <p className="block truncate text-xs text-gray-500 sm:text-sm dark:text-gray-400">
                   {pageMeta.description}
                 </p>
               )}
             </div>
           </div>
 
-          <div className="flex items-center gap-2 lg:justify-end">
-            {/* <div className="relative min-w-[220px] flex-1 lg:min-w-[260px] lg:flex-none">
-                <div className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-gray-400">
-                  <Search className="h-4 w-4"  />
-                </div>
-                <input
-                  type="search"
-                  placeholder="Search users, schools, permissions..."
-                  className="w-full rounded-xl border border-gray-200 bg-white py-2.5 pl-10 pr-4 text-sm text-gray-700 transition focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-200 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-primary-500 dark:focus:ring-primary-900"
-                />
-              </div> */}
-
+          <div className="flex items-center shrink-0 gap-3 lg:justify-end">
             <button
               onClick={toggleDarkMode}
               className="inline-flex rounded-lg border border-gray-200 bg-white p-2 text-gray-600 transition hover:border-gray-300 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-gray-600 dark:hover:bg-gray-800"
@@ -83,17 +73,7 @@ const Header = ({ onMenuToggle }) => {
               {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
 
-            <div className="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 dark:border-gray-700 dark:bg-gray-900">
-              <div className="hidden text-right sm:block">
-                <p className="font-medium text-gray-900 dark:text-white">{user?.name || 'User Name'}</p>
-                <p className="text-xs uppercase text-gray-500 dark:text-gray-400">
-                  {user?.role ? user.role.replace(/[_-]+/g, ' ') : 'Role'}
-                </p>
-              </div>
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-100 text-primary-600 dark:bg-primary-900/30 dark:text-primary-300">
-                <User className="h-5 w-5" />
-              </div>
-            </div>
+            <UserMenu />
           </div>
         </div>
       </div>

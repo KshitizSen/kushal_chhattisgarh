@@ -85,7 +85,7 @@ const Register = () => {
         footer={(
           <p className="text-xs font-medium text-white/50">
             Already registered?{' '}
-            <Link to="/vt/login" className="font-semibold text-violet-300 hover:text-violet-200 hover:underline">Sign In</Link>
+            <Link to="/vt/login" className="font-semibold text-primary-300 hover:text-primary-200 hover:underline">Sign In</Link>
           </p>
         )}
       >

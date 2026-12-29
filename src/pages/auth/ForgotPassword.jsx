@@ -74,7 +74,7 @@ const ForgotPassword = () => {
                 Remember your password?{' '}
                 <Link
                   to="/login"
-                  className="text-violet-400 hover:text-violet-300 font-semibold transition-colors"
+                  className="text-primary-400 hover:text-primary-300 font-semibold transition-colors"
                 >
                   Sign in
                 </Link>
@@ -100,10 +100,10 @@ const ForgotPassword = () => {
                   w-full h-12 rounded-xl font-semibold text-sm tracking-wide
                   flex items-center justify-center gap-2.5
                   transition-all duration-300
-                  focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent
                   ${isLoading
-                    ? 'bg-violet-600/50 text-white/50 cursor-not-allowed'
-                    : 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white hover:shadow-glow-violet cursor-pointer'
+                    ? 'bg-primary-600/50 text-white/50 cursor-not-allowed'
+                    : 'bg-gradient-to-r from-primary-600 to-primary-600 text-white hover:shadow-glow-primary cursor-pointer'
                   }
                 `}
               >
@@ -129,7 +129,7 @@ const ForgotPassword = () => {
                 Need help?{' '}
                 <a
                   href="mailto:support@kushalchhattisgarh.gov.in"
-                  className="text-violet-400 hover:text-violet-300 font-semibold transition-colors"
+                  className="text-primary-400 hover:text-primary-300 font-semibold transition-colors"
                 >
                   Contact support
                 </a>
@@ -161,9 +161,9 @@ const ForgotPassword = () => {
                   whileTap={{ scale: 0.985 }}
                   onClick={() => setIsSubmitted(false)}
                   className="w-full h-12 rounded-xl font-semibold text-sm tracking-wide
-                    bg-gradient-to-r from-violet-600 to-indigo-600 text-white 
-                    hover:shadow-glow-violet transition-all duration-300 cursor-pointer
-                    focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50"
+                    bg-gradient-to-r from-primary-600 to-primary-600 text-white 
+                    hover:shadow-glow-primary transition-all duration-300 cursor-pointer
+                    focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50"
                 >
                   Resend Email
                 </motion.button>
@@ -176,7 +176,7 @@ const ForgotPassword = () => {
                     className="w-full h-12 rounded-xl font-semibold text-sm tracking-wide
                       bg-white/[0.06] border border-white/[0.1] text-white/70 
                       hover:bg-white/[0.1] hover:text-white transition-all duration-300 cursor-pointer
-                      focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50"
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50"
                   >
                     Back to Login
                   </motion.button>

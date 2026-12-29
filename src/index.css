@@ -9,6 +9,11 @@
     font-family: "DM Sans", system-ui, sans-serif;
   }
 
+  /* Native controls (date picker, scrollbars) follow the theme. */
+  .dark {
+    color-scheme: dark;
+  }
+
   body {
     @apply m-0 bg-gray-50 text-gray-900 antialiased dark:bg-gray-900 dark:text-gray-100;
   }
@@ -106,6 +111,20 @@
   line-height: 28px;
 }
 
+/* Same rounded dropdown with one chevron in every browser. */
+.app-density select:not([multiple]) {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235d6b8b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  padding-right: 2.25rem;
+}
+
+/* Table rows show text only. Icons stay in action buttons, links and full-width state rows. */
+.app-density tbody td:not([colspan]) svg:not(button svg, a svg) {
+  display: none;
+}
+
 @layer components {
   /* ═══════════════════════════════════════════════════════════════════════════
      AUTH BACKGROUND — PREMIUM MESH GRADIENT
@@ -120,8 +139,8 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 80% 60% at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 60%),
-      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(139, 92, 246, 0.12) 0%, transparent 55%),
+      radial-gradient(ellipse 80% 60% at 10% 20%, rgba(47, 116, 251, 0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(47, 116, 251, 0.12) 0%, transparent 55%),
       radial-gradient(ellipse 50% 40% at 50% 10%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
       radial-gradient(ellipse 70% 50% at 90% 30%, rgba(59, 130, 246, 0.06) 0%, transparent 50%);
     animation: meshPulse 12s ease-in-out infinite alternate;
@@ -157,7 +176,7 @@
   .auth-geo-1 {
     width: 400px;
     height: 400px;
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.07), rgba(139, 92, 246, 0.04));
+    background: linear-gradient(135deg, rgba(47, 116, 251, 0.07), rgba(47, 116, 251, 0.04));
     top: -10%;
     left: -5%;
     animation: geoFloat1 20s ease-in-out infinite;
@@ -177,7 +196,7 @@
   .auth-geo-3 {
     width: 200px;
     height: 200px;
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.08), rgba(236, 72, 153, 0.03));
+    background: linear-gradient(135deg, rgba(47, 116, 251, 0.08), rgba(236, 72, 153, 0.03));
     top: 45%;
     left: 25%;
     animation: geoFloat3 22s ease-in-out 5s infinite;
@@ -214,7 +233,7 @@
 
   /* Gradient text for hero heading */
   .auth-gradient-text {
-    background: linear-gradient(135deg, #a78bfa 0%, #818cf8 30%, #38bdf8 70%, #34d399 100%);
+    background: linear-gradient(135deg, #98bfff 0%, #6399ff 30%, #38bdf8 70%, #34d399 100%);
     background-size: 200% 200%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -293,7 +312,7 @@
     left: 2rem;
     right: 2rem;
     height: 2px;
-    background: linear-gradient(90deg, transparent 0%, rgba(139, 92, 246, 0.5) 25%, rgba(99, 102, 241, 0.6) 50%, rgba(6, 182, 212, 0.4) 75%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(47, 116, 251, 0.5) 25%, rgba(47, 116, 251, 0.6) 50%, rgba(6, 182, 212, 0.4) 75%, transparent 100%);
     border-radius: 0 0 2px 2px;
     opacity: 0.8;
   }
@@ -318,10 +337,10 @@
 
   .auth-input-premium:focus {
     outline: none;
-    border-color: rgba(139, 92, 246, 0.45);
+    border-color: rgba(47, 116, 251, 0.45);
     box-shadow:
-      0 0 0 3px rgba(139, 92, 246, 0.1),
-      0 0 24px rgba(139, 92, 246, 0.06);
+      0 0 0 3px rgba(47, 116, 251, 0.1),
+      0 0 24px rgba(47, 116, 251, 0.06);
     background: rgba(255, 255, 255, 0.07);
   }
 
@@ -419,8 +438,8 @@
 
   .glass-input:focus {
     outline: none;
-    border-color: rgba(139, 92, 246, 0.6);
-    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15), 0 0 20px rgba(139, 92, 246, 0.1);
+    border-color: rgba(47, 116, 251, 0.6);
+    box-shadow: 0 0 0 3px rgba(47, 116, 251, 0.15), 0 0 20px rgba(47, 116, 251, 0.1);
     background: rgba(255, 255, 255, 0.09);
   }
 
@@ -445,7 +464,7 @@
   .orb-1 {
     width: 300px;
     height: 300px;
-    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    background: linear-gradient(135deg, #2f74fb, #1257f5);
     top: -5%;
     left: -5%;
     animation: float 6s ease-in-out infinite;
@@ -480,7 +499,7 @@
     inset: -1px;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.4), rgba(59, 130, 246, 0.4), rgba(6, 182, 212, 0.4));
+    background: linear-gradient(135deg, rgba(47, 116, 251, 0.4), rgba(59, 130, 246, 0.4), rgba(6, 182, 212, 0.4));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -514,9 +533,9 @@
   }
 
   .auth-checkbox:checked {
-    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    background: linear-gradient(135deg, #1257f5, #2f74fb);
     border-color: transparent;
-    box-shadow: 0 0 12px rgba(139, 92, 246, 0.25);
+    box-shadow: 0 0 12px rgba(47, 116, 251, 0.25);
   }
 
   .auth-checkbox:checked::after {
@@ -532,7 +551,7 @@
   }
 
   .auth-checkbox:focus-visible {
-    outline: 2px solid rgba(139, 92, 246, 0.5);
+    outline: 2px solid rgba(47, 116, 251, 0.5);
     outline-offset: 2px;
   }
 }

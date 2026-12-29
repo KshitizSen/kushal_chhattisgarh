@@ -1,10 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  Clock,
-  School,
-  BookOpen,
-} from 'lucide-react';
-import { StatCardGrid } from '../../components/common/Card';
+import { StatCard, StatCardGrid } from '../../components/common/Card';
+import { BooksArt, PeopleArt, SchoolArt } from '../../components/common/Illustrations';
 import api from '../../services/api';
 import VtSummaryCards, { EMPTY_SUMMARY } from '../../components/dashboard/VtSummaryCards';
 import DashboardAttendanceCharts from '../../components/dashboard/DashboardAttendanceCharts';
@@ -52,9 +48,9 @@ const DeoDashboard = () => {
 
   const stats = useMemo(
     () => [
-      { label: 'Total Schools', value: counts.schools, Icon: School, bg: 'bg-blue-500' },
-      { label: 'Total VTPs', value: counts.vtps, Icon: Clock, bg: 'bg-yellow-500' },
-      { label: 'Total Trades', value: counts.trades, Icon: BookOpen, bg: 'bg-emerald-500' },
+      { label: 'Total Schools', value: counts.schools, art: <SchoolArt />, tone: 'blue' },
+      { label: 'Total VTPs', value: counts.vtps, art: <PeopleArt />, tone: 'green' },
+      { label: 'Total Trades', value: counts.trades, art: <BooksArt />, tone: 'orange' },
     ],
     [counts]
   );
@@ -77,21 +73,8 @@ const DeoDashboard = () => {
       )}
 
       <StatCardGrid>
-        {stats.map(({ label, value, Icon, bg }) => (
-          <div
-            key={label}
-            className="flex h-full min-h-40 items-center gap-4 rounded-[1.5rem] border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900"
-          >
-            <div className={`flex h-12 w-12 items-center justify-center rounded-2xl text-white ${bg}`}>
-              <Icon className="h-6 w-6" />
-            </div>
-            <div>
-              <p className="text-2xl font-bold leading-none text-gray-900 dark:text-white">
-                {loading ? '...' : value}
-              </p>
-              <p className="mt-1 text-lg text-gray-500 dark:text-gray-400">{label}</p>
-            </div>
-          </div>
+        {stats.map(({ label, value, art, tone }) => (
+          <StatCard key={label} title={label} value={loading ? '...' : Number(value).toLocaleString('en-IN')} art={art} tone={tone} />
         ))}
       </StatCardGrid>
 

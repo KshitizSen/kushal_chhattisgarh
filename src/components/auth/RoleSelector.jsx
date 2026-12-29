@@ -45,7 +45,7 @@ const RoleSelector = ({ value, onChange, error, roles = [], isLoading = false })
                 className={`
                   relative flex min-h-[68px] min-w-0 flex-col items-center justify-center overflow-hidden rounded-lg px-1 py-2.5
                   transition-all duration-200 cursor-pointer
-                  focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50
                   ${isActive ? 'text-white' : 'text-white/35 hover:text-white/55'}
                 `}
                 aria-pressed={isActive}
@@ -56,7 +56,7 @@ const RoleSelector = ({ value, onChange, error, roles = [], isLoading = false })
                 {isActive && (
                   <motion.span
                     layoutId="role-indicator"
-                    className="absolute inset-0 rounded-lg border border-white/[0.06] bg-gradient-to-br from-violet-600/70 to-indigo-600/70 shadow-lg shadow-violet-500/15"
+                    className="absolute inset-0 rounded-lg border border-white/[0.06] bg-gradient-to-br from-primary-600/70 to-primary-600/70 shadow-lg shadow-primary-500/15"
                     transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                     aria-hidden="true"
                   />

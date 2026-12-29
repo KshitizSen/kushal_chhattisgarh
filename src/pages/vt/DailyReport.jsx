@@ -91,15 +91,15 @@ const DailyReport = () => {
       >
         <div className="space-y-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <StatCard title="Present" value={summary.total_present ?? 0} icon={<UserCheck className="h-6 w-6" />} />
-            <StatCard title="Absent" value={summary.total_absent ?? 0} icon={<UserX className="h-6 w-6" />} />
-            <StatCard title="Leave" value={summary.total_leave ?? 0} icon={<CalendarOff className="h-6 w-6" />} />
+            <StatCard tone="green" title="Present" value={summary.total_present ?? 0} icon={<UserCheck className="h-6 w-6" />} />
+            <StatCard tone="red" title="Absent" value={summary.total_absent ?? 0} icon={<UserX className="h-6 w-6" />} />
+            <StatCard tone="amber" title="Leave" value={summary.total_leave ?? 0} icon={<CalendarOff className="h-6 w-6" />} />
           </div>
 
           <Card variant="elevated" padding="none" className="overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-left text-sm">
-                <thead className="bg-gray-50 text-gray-600 dark:bg-gray-800/60 dark:text-gray-300">
+                <thead className="bg-primary-50 text-gray-600 dark:bg-gray-800/60 dark:text-gray-300">
                   <tr>
                     {['Date', 'Status', 'Check In', 'Check Out', 'Hours', 'Leave Reason'].map((heading) => (
                       <th key={heading} scope="col" className="px-4 py-3 font-semibold">{heading}</th>

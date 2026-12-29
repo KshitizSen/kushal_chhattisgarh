@@ -40,7 +40,7 @@ const AuthInput = forwardRef(({
         {/* Leading icon */}
         {Icon && (
           <div className={`absolute left-4 top-1/2 -translate-y-1/2 transition-all duration-300 z-10 ${
-            isFocused ? 'text-violet-400 scale-110' : error ? 'text-red-400' : 'text-white/30'
+            isFocused ? 'text-primary-400 scale-110' : error ? 'text-red-400' : 'text-white/30'
           }`}>
             <Icon className="w-[18px] h-[18px]" />
           </div>
@@ -72,7 +72,7 @@ const AuthInput = forwardRef(({
 
         {/* Focus glow underline */}
         <div className={`absolute bottom-0 left-4 right-4 h-[2px] rounded-full transition-all duration-300 ${
-          isFocused ? 'bg-gradient-to-r from-violet-500 to-indigo-500 opacity-100' : 'opacity-0'
+          isFocused ? 'bg-gradient-to-r from-primary-500 to-primary-500 opacity-100' : 'opacity-0'
         }`} />
 
         {/* Floating label */}
@@ -86,7 +86,7 @@ const AuthInput = forwardRef(({
               : 'top-1/2 -translate-y-1/2 text-sm'
             }
             ${isFocused
-              ? 'text-violet-400'
+              ? 'text-primary-400'
               : error
                 ? 'text-red-400'
                 : 'text-white/35'

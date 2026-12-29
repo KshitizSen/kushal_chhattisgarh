@@ -75,7 +75,7 @@ const VtUpdationApproval = () => {
   ];
 
   return <div className="space-y-6">
-    <div><h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900 dark:text-white"><MapPin className="h-6 w-6" />VT Updation Approval</h1>
+    <div><h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900 dark:text-white"><MapPin className="h-6 w-6" />VT Update Approvals</h1>
       <p className="text-gray-600 dark:text-gray-400">Approve or reject VT district, block and School/UDISE changes.</p></div>
     <div className="flex w-fit gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800">{statuses.map((status) => <button key={status}
       onClick={() => { setFilter(status); setPage(1); }} className={`rounded-lg px-5 py-2 text-sm font-medium capitalize ${filter === status ? 'bg-white text-primary-600 shadow-sm dark:bg-gray-700' : 'text-gray-600 dark:text-gray-300'}`}>{status}</button>)}</div>

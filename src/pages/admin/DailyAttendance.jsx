@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertCircle, Clock3 } from 'lucide-react';
+import Button from '../../components/common/Button';
 import Card from '../../components/common/Card';
+import { EmptyCalendarArt } from '../../components/common/Illustrations';
 import Pagination from '../../components/common/Pagination';
 import Table from '../../components/common/Table';
 import api from '../../services/api';
@@ -77,6 +78,25 @@ const DailyAttendance = () => {
   ], []);
   const rows = list.rows.map((row, index) => ({ ...row, serial: (list.page - 1) * list.limit + index + 1 }));
   const resetForFilters = () => { setPage(1); setLoading(true); setError(''); };
+  const reload = () => { resetForFilters(); setRefreshKey((value) => value + 1); };
+  const clearFilters = () => {
+    setSelectedDistrict('');
+    setSelectedBlock('');
+    setBlocks([]);
+    setIsBlocksLoading(false);
+    setSelectedDate(today);
+    setLocationError('');
+    reload();
+  };
+
+  const emptyState = (
+    <div className="flex flex-col items-center py-12 text-center">
+      {!error && <EmptyCalendarArt />}
+      <p className="mt-4 font-heading text-2xl font-bold text-gray-900 dark:text-white">{error ? 'Attendance could not be loaded' : 'No check-ins found'}</p>
+      <p className="mt-2 text-gray-600 dark:text-gray-400">{error || 'Try a different date or clear your filters.'}</p>
+      <Button size="lg" className="mt-5" onClick={error ? reload : clearFilters}>{error ? 'Try again' : 'Clear filters'}</Button>
+    </div>
+  );
 
   return <div className="space-y-5">
     <div>
@@ -89,17 +109,24 @@ const DailyAttendance = () => {
         <label className="text-sm font-medium text-gray-700 dark:text-gray-300"><span className="sr-only">District</span><select aria-label="District" className={selectClass} value={selectedDistrict} onChange={(event) => { const value = event.target.value; setSelectedDistrict(value); setSelectedBlock(''); setBlocks([]); setIsBlocksLoading(Boolean(value)); resetForFilters(); }}><option value="">All Districts</option>{districts.map((district) => <option key={district.district_cd} value={district.district_cd}>{district.district_name}</option>)}</select></label>
         <label className="text-sm font-medium text-gray-700 dark:text-gray-300"><span className="sr-only">Block</span><select aria-label="Block" className={selectClass} value={selectedBlock} onChange={(event) => { setSelectedBlock(event.target.value); resetForFilters(); }} disabled={!selectedDistrict || isBlocksLoading}><option value="">{isBlocksLoading ? 'Loading Blocks...' : 'All Blocks'}</option>{blocks.map((block) => <option key={block.block_cd} value={block.block_cd}>{block.block_name}</option>)}</select></label>
         <label className="text-sm font-medium text-gray-700 dark:text-gray-300"><span className="sr-only">Attendance Date</span><input aria-label="Attendance Date" type="date" className={selectClass} value={selectedDate} max={today} onChange={(event) => { setSelectedDate(event.target.value || today); resetForFilters(); }} /></label>
+        <button type="button" onClick={clearFilters} className="self-start rounded-lg px-3 py-2.5 text-sm font-semibold text-primary-600 transition hover:bg-primary-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 sm:ml-auto sm:self-auto dark:text-primary-400 dark:hover:bg-primary-900/30">Reset filters</button>
       </div>
       {locationError && <p className="mt-3 text-sm text-red-600 dark:text-red-400">{locationError}</p>}
     </Card>
 
-    {/* {error && <div className="flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-700 dark:border-red-800 dark:bg-red-900/20 dark:text-red-200"><div className="flex items-center gap-2"><AlertCircle className="h-5 w-5" /><span className="text-sm">{error}</span></div><button type="button" className="text-sm font-semibold underline" onClick={() => { setLoading(true); setError(''); setRefreshKey((value) => value + 1); }}>Retry</button></div>} */}
-
-    <section className="space-y-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="flex items-center gap-2 text-xl font-semibold text-gray-900 dark:text-white"><Clock3 className="h-5 w-5" />VT Check-In/Out List</h2><p className="text-sm text-gray-500 dark:text-gray-400">Checked-in VTs for {selectedDate}.</p></div><select aria-label="Rows per page" value={limit} onChange={(event) => { setLimit(Number(event.target.value)); setPage(1); setLoading(true); setError(''); }} className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-white">{[10, 25, 50, 100].map((size) => <option key={size} value={size}>{size} / page</option>)}</select></div>
-      {loading ? <Card><div className="py-12 text-center text-sm text-gray-500 dark:text-gray-400">Loading VT attendance...</div></Card> : <Table columns={columns} data={rows} keyExtractor={(row) => row.user_id} emptyState={<Card><div className="py-12 text-center text-gray-500 dark:text-gray-400">No checked-in VTs found.</div></Card>} />}
-      {!loading && !error && <Pagination currentPage={list.page} totalPages={list.total_pages} totalItems={list.total} pageSize={list.limit} onPageChange={(nextPage) => { setPage(nextPage); setLoading(true); setError(''); }} />}
-    </section>
+    <Card variant="elevated" padding="none">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 px-5 py-4 dark:border-gray-800">
+        <h2 className="flex flex-wrap items-center gap-3 font-heading text-xl font-bold text-gray-900 dark:text-white">
+          VT Check-In/Out List
+          <span className="rounded-lg bg-primary-100 px-3 py-1 font-sans text-sm font-medium text-primary-700 dark:bg-primary-900/40 dark:text-primary-300">{Number(list.total || 0).toLocaleString('en-IN')} records</span>
+        </h2>
+        <select aria-label="Rows per page" value={limit} onChange={(event) => { setLimit(Number(event.target.value)); resetForFilters(); }} className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-white">{[10, 25, 50, 100].map((size) => <option key={size} value={size}>{size} / page</option>)}</select>
+      </div>
+      <div className="p-4">
+        {loading ? <div className="py-16 text-center text-sm text-gray-500 dark:text-gray-400">Loading VT attendance...</div> : <Table columns={columns} data={rows} keyExtractor={(row) => row.user_id} emptyState={emptyState} />}
+      </div>
+      {!loading && !error && <div className="border-t border-gray-200 px-5 py-4 dark:border-gray-800"><Pagination currentPage={list.page} totalPages={list.total_pages} totalItems={list.total} pageSize={list.limit} onPageChange={(nextPage) => { setPage(nextPage); setLoading(true); setError(''); }} /></div>}
+    </Card>
   </div>;
 };
 

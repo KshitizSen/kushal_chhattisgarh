@@ -3,8 +3,6 @@ import * as echarts from 'echarts/core';
 import { BarChart } from 'echarts/charts';
 import {
   GridComponent,
-  LegendComponent,
-  TitleComponent,
   TooltipComponent,
 } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
@@ -12,11 +10,14 @@ import { CanvasRenderer } from 'echarts/renderers';
 echarts.use([
   BarChart,
   GridComponent,
-  LegendComponent,
-  TitleComponent,
   TooltipComponent,
   CanvasRenderer,
 ]);
+
+const SERIES = [
+  { key: 'total_vts', name: 'Total VTs', color: '#1257f5' },
+  { key: 'present', name: 'Present', color: '#4fc895' },
+];
 
 const emptyChart = {
   categories: [],
@@ -41,50 +42,42 @@ const AttendanceStatusChart = ({ data = emptyChart, title = 'Attendance Status' 
 
   const option = useMemo(() => {
     const categories = data.categories || [];
-    const axisColor = isDark ? '#9ca3af' : '#4b5563';
-    const splitLineColor = isDark ? '#374151' : '#e5e7eb';
+    const axisColor = isDark ? '#93a1bf' : '#44527a';
+    const lineColor = isDark ? '#2b3a66' : '#dce5f4';
+    const valueLabel = { show: true, position: 'right', color: isDark ? '#eaf1fb' : '#0b1640', fontWeight: 600 };
     return {
       backgroundColor: 'transparent',
-      title: {
-        text: title,
-        left: 0,
-        textStyle: { color: isDark ? '#f9fafb' : '#111827', fontSize: 17, fontWeight: 600 },
-      },
+      textStyle: { fontFamily: '"DM Sans", system-ui, sans-serif' },
       tooltip: {
         trigger: 'axis',
-        axisPointer: { type: 'shadow', label: { show: true } },
+        axisPointer: { type: 'shadow' },
         valueFormatter: (value) => Number(value || 0).toLocaleString('en-IN'),
       },
-      // Toolbox actions are intentionally hidden for the attendance dashboard.
-      // toolbox: {
-      //   show: true,
-      // },
-      legend: {
-        top: 38,
-        data: ['Total VTs', 'Present'],
-        textStyle: { color: axisColor },
-      },
-      grid: { top: 92, left: 18, right: 24, bottom: categories.length > 8 ? 48 : 28, containLabel: true },
-      xAxis: [{
-        type: 'category',
-        data: categories,
-        axisLabel: { color: axisColor, interval: 0, rotate: categories.length > 8 ? 30 : 0 },
-        axisLine: { lineStyle: { color: splitLineColor } },
-      }],
-      yAxis: [{
+      grid: { top: 8, left: 8, right: 48, bottom: 8, containLabel: true },
+      xAxis: {
         type: 'value',
-        name: 'Number of VTs',
         minInterval: 1,
-        nameTextStyle: { color: axisColor },
         axisLabel: { color: axisColor, formatter: (value) => Number(value).toLocaleString('en-IN') },
-        splitLine: { lineStyle: { color: splitLineColor } },
-      }],
-      series: [
-        { name: 'Total VTs', type: 'bar', data: data.total_vts || [], itemStyle: { color: '#6366f1' } },
-        { name: 'Present', type: 'bar', data: data.present || [], itemStyle: { color: '#22c55e' } },
-      ],
+        splitLine: { lineStyle: { color: lineColor, type: 'dashed' } },
+      },
+      yAxis: {
+        type: 'category',
+        inverse: true,
+        data: categories,
+        axisTick: { show: false },
+        axisLabel: { color: axisColor, width: 150, overflow: 'truncate' },
+        axisLine: { lineStyle: { color: lineColor } },
+      },
+      series: SERIES.map(({ key, name, color }) => ({
+        name,
+        type: 'bar',
+        barMaxWidth: 26,
+        data: data[key] || [],
+        itemStyle: { color, borderRadius: [0, 4, 4, 0] },
+        label: valueLabel,
+      })),
     };
-  }, [data, isDark, title]);
+  }, [data, isDark]);
 
   useEffect(() => {
     if (!chartElementRef.current) return undefined;
@@ -98,7 +91,26 @@ const AttendanceStatusChart = ({ data = emptyChart, title = 'Attendance Status' 
     };
   }, [option]);
 
-  return <div ref={chartElementRef} className="h-[480px] w-full" role="img" aria-label={title} />;
+  const height = Math.max(240, (data.categories || []).length * 64);
+
+  return (
+    <div>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-heading text-xl font-bold text-gray-900 dark:text-white">{title}</h2>
+        <div className="flex gap-5">
+          {SERIES.map(({ key, name, color }) => (
+            <span key={key} className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+              <span className="h-3 w-6 rounded" style={{ backgroundColor: color }} />
+              {name}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="max-h-[480px] overflow-y-auto">
+        <div ref={chartElementRef} style={{ height }} className="w-full" role="img" aria-label={title} />
+      </div>
+    </div>
+  );
 };
 
 export default AttendanceStatusChart;

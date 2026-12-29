@@ -497,7 +497,6 @@ const Holidays = () => {
                       pageSize={PAGE_SIZE}
                       totalItems={filtered.length}
                       onPageChange={setCurrentPage}
-                      variant="minimal"
                     />
                   </div>
                 )}

@@ -164,11 +164,6 @@ const ManageUsers = () => {
             <tr key={user.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
               <td className="px-6 py-4">
                 <div className="flex items-center">
-                  <div className="w-10 h-10 rounded-full bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center mr-3">
-                    <span className="text-primary-600 dark:text-primary-400 font-medium">
-                      {user.name.charAt(0)}
-                    </span>
-                  </div>
                   <div>
                     <p className="font-medium text-gray-900 dark:text-white">{user.name}</p>
                     <p className="text-sm text-gray-500 dark:text-gray-400">{user.email}</p>

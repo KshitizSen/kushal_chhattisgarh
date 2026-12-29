@@ -23,7 +23,7 @@ const Table = ({
   sortColumn,
   sortDirection,
   onSort,
-  striped = true,
+  striped = false,
   hover = true,
   size = 'md',
   emptyState,
@@ -33,7 +33,7 @@ const Table = ({
   const safeColumns = Array.isArray(columns) ? columns : [];
   const sizeClasses = {
     sm: 'text-sm',
-    md: 'text-base',
+    md: 'text-sm sm:text-[15px]',
     lg: 'text-lg',
   };
 
@@ -52,15 +52,15 @@ const Table = ({
   }
 
   return (
-    <div className={`overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900/40 ${className}`}>
+    <div className={`overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900/40 ${className}`}>
       <div className="overflow-x-auto">
         <table className={`w-full ${sizeClasses[size]}`}>
-          <thead className="border-b border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-900">
+          <thead className="border-b border-gray-200 bg-primary-50 dark:border-gray-800 dark:bg-gray-800/60">
           <tr>
             {safeColumns.map((col, columnIndex) => (
               <th
                 key={`${col.key}-${columnIndex}`}
-                className={`px-3.5 py-2.5 text-left text-xs font-semibold uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400 ${col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'} ${col.sortable ? 'cursor-pointer select-none' : ''}`}
+                className={`px-3.5 py-2.5 text-left text-xs font-semibold uppercase tracking-[0.08em] text-gray-600 dark:text-gray-300 ${col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'} ${col.sortable ? 'cursor-pointer select-none' : ''}`}
                 style={{ width: col.width }}
                 onClick={() => handleSort(col)}
                 aria-sort={sortColumn === col.key ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
@@ -81,7 +81,7 @@ const Table = ({
             ))}
           </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
             {safeData.map((row, rowIndex) => {
               if (renderRow) {
                 return renderRow(row, rowIndex);
@@ -89,7 +89,7 @@ const Table = ({
               return (
                 <tr
                   key={keyExtractor ? keyExtractor(row, rowIndex) : row.id ?? rowIndex}
-                  className={`${striped && rowIndex % 2 === 0 ? 'bg-gray-50 dark:bg-gray-800/50' : ''} ${hover ? 'hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors' : ''} border-b border-gray-200 dark:border-gray-700 last:border-b-0`}
+                  className={`${striped && rowIndex % 2 === 1 ? 'bg-gray-50/60 dark:bg-gray-800/30' : ''} ${hover ? 'hover:bg-primary-50 dark:hover:bg-gray-800 transition-colors' : ''}`}
                 >
                   {safeColumns.map((col, columnIndex) => (
                     <td

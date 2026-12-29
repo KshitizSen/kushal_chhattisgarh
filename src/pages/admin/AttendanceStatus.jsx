@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AlertCircle, Briefcase, CalendarDays, CheckCircle, Users, XCircle } from 'lucide-react';
-import Card, { StatCard } from '../../components/common/Card';
+import { AlertCircle, Briefcase, CalendarDays, CheckCircle, RotateCcw, Users, XCircle } from 'lucide-react';
+import Card, { CardTitle, StatCard } from '../../components/common/Card';
 import Table from '../../components/common/Table';
 import Pagination from '../../components/common/Pagination';
 import Button from '../../components/common/Button';
 import Modal from '../../components/common/Modal';
 import AttendanceStatusChart from '../../components/charts/AttendanceStatusChart';
+import DonutChart from '../../components/charts/DonutChart';
 import api from '../../services/api';
 
 const emptyData = {
@@ -183,12 +184,21 @@ const AttendanceStatus = ({ scope = 'admin' }) => {
   }, [selectedStatus]);
 
   const stats = useMemo(() => [
-    { title: 'Total VTs', value: data.counts.total_vts, icon: <Users className="h-6 w-6" />, description: 'Active vocational teachers', statusKey: '' },
-    { title: 'Total Present', value: data.counts.total_present, icon: <CheckCircle className="h-6 w-6" />, description: 'Present, late and half day', statusKey: 'present' },
-    { title: 'On Leave', value: data.counts.on_leave, icon: <CalendarDays className="h-6 w-6" />, description: 'Approved leave today', statusKey: 'on_leave' },
-    { title: 'On Duty', value: data.counts.on_duty, icon: <Briefcase className="h-6 w-6" />, description: 'Approved official duty', statusKey: 'on_duty' },
-    { title: 'Total Absent', value: data.counts.total_absent, icon: <XCircle className="h-6 w-6" />, description: 'Absent or attendance not marked', statusKey: 'absent' },
+    { title: 'Total VTs', tone: 'blue', value: data.counts.total_vts, icon: <Users className="h-6 w-6" />, description: 'Active vocational teachers', statusKey: '' },
+    { title: 'Total Present', tone: 'green', value: data.counts.total_present, icon: <CheckCircle className="h-6 w-6" />, description: 'Present, late and half day', statusKey: 'present' },
+    { title: 'On Leave', tone: 'amber', value: data.counts.on_leave, icon: <CalendarDays className="h-6 w-6" />, description: 'Approved leave today', statusKey: 'on_leave' },
+    { title: 'On Duty', tone: 'violet', value: data.counts.on_duty, icon: <Briefcase className="h-6 w-6" />, description: 'Approved official duty', statusKey: 'on_duty' },
+    { title: 'Total Absent', tone: 'red', value: data.counts.total_absent, icon: <XCircle className="h-6 w-6" />, description: 'Absent or attendance not marked', statusKey: 'absent' },
   ], [data.counts]);
+
+  const rateItems = [
+    { label: 'Present', value: Number(data.counts.total_present || 0), color: '#22b07d' },
+    { label: 'Absent', value: Number(data.counts.total_absent || 0), color: '#fb7f72' },
+    { label: 'On Leave', value: Number(data.counts.on_leave || 0), color: '#f7b52c' },
+    { label: 'On Duty', value: Number(data.counts.on_duty || 0), color: '#8b5cf6' },
+  ];
+  const totalVts = Number(data.counts.total_vts || 0);
+  const attendanceRate = totalVts ? Math.round((rateItems[0].value / totalVts) * 100) : 0;
 
   const canMarkCurrentDate = scope === 'principal' && data.as_of_date === istToday;
   const handleMarkAbsent = async () => {
@@ -240,11 +250,11 @@ const AttendanceStatus = ({ scope = 'admin' }) => {
   const districtColumns = useMemo(() => [
     { key: 'serial', label: 'Sr. No.' },
     { key: 'district_name', label: 'District Name', render: (value) => value || '-' },
-    { key: 'total_present', label: 'Total Present', render: formatCount },
+    { key: 'total_present', label: 'Present', render: formatCount },
     { key: 'on_duty', label: 'On Duty', render: formatCount },
     { key: 'on_leave', label: 'On Leave', render: formatCount },
-    { key: 'total_absent', label: 'Total Absent', render: formatCount },
-    { key: 'total_percentage', label: 'Total Percentage', render: (value) => `${Number(value || 0).toFixed(2)}%` },
+    { key: 'total_absent', label: 'Absent', render: formatCount },
+    { key: 'total_percentage', label: 'Attendance', render: (value) => `${Number(value || 0).toFixed(2)}%` },
   ], []);
 
   const chartTitle = `${data.chart.group_by === 'school' ? 'School' : data.chart.group_by === 'block' ? 'Block' : 'District'}-wise Attendance Status`;
@@ -303,6 +313,30 @@ const AttendanceStatus = ({ scope = 'admin' }) => {
     }
   };
 
+  const handleReset = () => {
+    if (showDistrict) {
+      setSelectedDistrict('');
+      setBlocks([]);
+      setIsBlocksLoading(false);
+    }
+    setSelectedBlock('');
+    setSelectedDate(istToday);
+    setLocationError('');
+    setSelectedStatus('');
+    setListData(emptyList);
+    setListPage(1);
+    setDistrictPage(1);
+    // Reload even when the filters were already at their defaults, so the loading state always clears.
+    setError('');
+    setIsLoading(true);
+    setRefreshKey((value) => value + 1);
+    if (scope === 'admin') {
+      setDistrictLoading(true);
+      setDistrictError('');
+      setDistrictRefreshKey((value) => value + 1);
+    }
+  };
+
   const handleStatusSelect = (statusKey) => {
     if (!statusKey) return;
     setSelectedStatus(statusKey);
@@ -356,6 +390,10 @@ const AttendanceStatus = ({ scope = 'admin' }) => {
             <span className="sr-only">Attendance Date</span>
             <input aria-label="Attendance Date" type="date" className={selectClass} value={selectedDate} max={istToday} onChange={handleDateChange} />
           </label>}
+          <button type="button" onClick={handleReset} className="inline-flex items-center gap-2 self-start rounded-lg px-3 py-2.5 text-sm font-semibold text-primary-600 transition hover:bg-primary-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 sm:self-auto dark:text-primary-400 dark:hover:bg-primary-900/30">
+            <RotateCcw className="h-4 w-4" />
+            Reset
+          </button>
         </div>
         {locationError && <p className="mt-3 text-sm text-red-600 dark:text-red-400">{locationError}</p>}
       </Card>}
@@ -382,24 +420,49 @@ const AttendanceStatus = ({ scope = 'admin' }) => {
         ) : <StatCard key={stat.title} {...stat} value={isLoading ? '...' : formatCount(stat.value)} />)}
       </div>
 
-      <Card padding="md">
-        {isLoading ? (
-          <div className="flex h-[480px] items-center justify-center text-sm text-gray-500 dark:text-gray-400">Loading attendance chart...</div>
-        ) : data.chart.categories.length ? (
-          <AttendanceStatusChart data={data.chart} title={chartTitle} />
-        ) : (
-          <div className="flex h-72 flex-col items-center justify-center text-center">
-            <Users className="mb-3 h-10 w-10 text-gray-300 dark:text-gray-600" />
-            <p className="font-medium text-gray-700 dark:text-gray-300">No VT attendance data found</p>
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Try another district or block.</p>
-          </div>
-        )}
-      </Card>
+      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_24rem]">
+        <Card padding="lg" variant="elevated">
+          {isLoading ? (
+            <div className="flex h-72 items-center justify-center text-sm text-gray-500 dark:text-gray-400">Loading attendance chart...</div>
+          ) : data.chart.categories.length ? (
+            <AttendanceStatusChart data={data.chart} title={chartTitle} />
+          ) : (
+            <div className="flex h-72 flex-col items-center justify-center text-center">
+              <Users className="mb-3 h-10 w-10 text-gray-300 dark:text-gray-600" />
+              <p className="font-medium text-gray-700 dark:text-gray-300">No VT attendance data found</p>
+              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Try another district or block.</p>
+            </div>
+          )}
+        </Card>
 
-      {scope === 'admin' && <section className="space-y-4">
+        <Card padding="lg" variant="elevated">
+          <CardTitle className="text-xl">Attendance Rate</CardTitle>
+          <div className="mt-4 flex flex-col items-center gap-5 sm:flex-row xl:gap-4">
+            <DonutChart label={`${attendanceRate}% present`} segments={rateItems} total={totalVts} className="h-44 w-44">
+              <span className="text-3xl font-bold text-gray-900 dark:text-white">{isLoading ? '...' : `${attendanceRate}%`}</span>
+              <span className="text-sm text-gray-500 dark:text-gray-400">Present</span>
+            </DonutChart>
+            <dl className="w-full min-w-0 flex-1 space-y-2.5 text-sm">
+              {rateItems.map(({ label, value, color }) => (
+                <div key={label} className="flex items-center gap-2">
+                  <span className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: color }} />
+                  <dt className="flex-1 whitespace-nowrap text-gray-600 dark:text-gray-300">{label}</dt>
+                  <dd className="font-semibold text-gray-900 dark:text-white">{isLoading ? '...' : formatCount(value)}</dd>
+                </div>
+              ))}
+              <div className="flex items-center justify-between border-t border-gray-200 pt-2.5 dark:border-gray-800">
+                <dt className="whitespace-nowrap text-gray-600 dark:text-gray-300">Total VTs</dt>
+                <dd className="font-semibold text-gray-900 dark:text-white">{isLoading ? '...' : formatCount(totalVts)}</dd>
+              </div>
+            </dl>
+          </div>
+        </Card>
+      </div>
+
+      {scope === 'admin' && <section className="space-y-4 rounded-xl border border-gray-200 bg-white p-5 shadow-[0_2px_10px_rgba(16,57,168,0.06)] dark:border-gray-800 dark:bg-gray-900">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">District Attendance Summary</h2>
+            <h2 className="font-heading text-xl font-bold text-gray-900 dark:text-white">District Attendance Summary</h2>
             <p className="text-sm text-gray-500 dark:text-gray-400">District-wise attendance for {selectedDate}.</p>
           </div>
           <select aria-label="District rows per page" value={districtLimit} onChange={(event) => { setDistrictLimit(Number(event.target.value)); setDistrictPage(1); setDistrictLoading(true); }} className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-white">
@@ -408,15 +471,15 @@ const AttendanceStatus = ({ scope = 'admin' }) => {
         </div>
 
         {districtError && <div className="flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/20 dark:text-red-200"><span>{districtError}</span><button type="button" className="font-semibold underline" onClick={() => { setDistrictLoading(true); setDistrictError(''); setDistrictRefreshKey((value) => value + 1); }}>Retry</button></div>}
-        {districtLoading ? <Card><div className="py-12 text-center text-sm text-gray-500 dark:text-gray-400">Loading district summary...</div></Card> : <Table columns={districtColumns} data={districtRows} keyExtractor={(row) => row.district_cd} emptyState={<Card><div className="py-12 text-center text-gray-500 dark:text-gray-400">No district attendance data found.</div></Card>} />}
+        {districtLoading ? <div className="py-12 text-center text-sm text-gray-500 dark:text-gray-400">Loading district summary...</div> : <Table columns={districtColumns} data={districtRows} keyExtractor={(row) => row.district_cd} emptyState={<div className="py-12 text-center text-gray-500 dark:text-gray-400">No district attendance data found.</div>} />}
         {!districtLoading && !districtError && <Pagination currentPage={districtData.page} totalPages={districtData.total_pages} totalItems={districtData.total} pageSize={districtData.limit} onPageChange={(page) => { setDistrictPage(page); setDistrictLoading(true); }} />}
       </section>}
 
       {selectedStatus && (
-        <section ref={listSectionRef} className="scroll-mt-24 space-y-4" aria-live="polite">
+        <section ref={listSectionRef} className="scroll-mt-24 space-y-4 rounded-xl border border-gray-200 bg-white p-5 shadow-[0_2px_10px_rgba(16,57,168,0.06)] dark:border-gray-800 dark:bg-gray-900" aria-live="polite">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-xl font-semibold text-gray-900 dark:text-white">{statusLabels[selectedStatus]}</h2>
+              <h2 className="font-heading text-xl font-bold text-gray-900 dark:text-white">{statusLabels[selectedStatus]}</h2>
               <p className="text-sm text-gray-500 dark:text-gray-400">VT details for {data.as_of_date || selectedDate} and the selected attendance status.</p>
             </div>
             <select aria-label="Rows per page" value={listLimit} onChange={handleListLimitChange} className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-white">
@@ -432,13 +495,13 @@ const AttendanceStatus = ({ scope = 'admin' }) => {
           )}
 
           {listLoading ? (
-            <Card><div className="py-12 text-center text-sm text-gray-500 dark:text-gray-400">Loading {statusLabels[selectedStatus].toLowerCase()}...</div></Card>
+            <div className="py-12 text-center text-sm text-gray-500 dark:text-gray-400">Loading {statusLabels[selectedStatus].toLowerCase()}...</div>
           ) : (
             <Table
               columns={listColumns}
               data={tableRows}
               keyExtractor={(row) => row.user_id}
-              emptyState={<Card><div className="py-12 text-center text-gray-500 dark:text-gray-400">No {statusLabels[selectedStatus].toLowerCase()} found.</div></Card>}
+              emptyState={<div className="py-12 text-center text-gray-500 dark:text-gray-400">No {statusLabels[selectedStatus].toLowerCase()} found.</div>}
             />
           )}
 

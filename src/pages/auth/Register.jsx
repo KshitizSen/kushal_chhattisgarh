@@ -95,7 +95,7 @@ const Register = () => {
             Already have an account?{' '}
             <Link
               to="/login"
-              className="text-violet-400 hover:text-violet-300 font-semibold transition-colors"
+              className="text-primary-400 hover:text-primary-300 font-semibold transition-colors"
             >
               Sign in
             </Link>
@@ -135,7 +135,7 @@ const Register = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-white/30 hover:text-white/60 transition-colors p-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50"
+                  className="text-white/30 hover:text-white/60 transition-colors p-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? (
@@ -161,7 +161,7 @@ const Register = () => {
               <button
                 type="button"
                 onClick={() => setShowConfirm(!showConfirm)}
-                className="text-white/30 hover:text-white/60 transition-colors p-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50"
+                className="text-white/30 hover:text-white/60 transition-colors p-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50"
                 aria-label={showConfirm ? 'Hide password' : 'Show password'}
               >
                 {showConfirm ? (
@@ -197,10 +197,10 @@ const Register = () => {
               w-full h-12 rounded-xl font-semibold text-sm tracking-wide
               flex items-center justify-center gap-2.5
               transition-all duration-300 mt-2
-              focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent
+              focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent
               ${isLoading
-                ? 'bg-violet-600/50 text-white/50 cursor-not-allowed'
-                : 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white hover:shadow-glow-violet cursor-pointer'
+                ? 'bg-primary-600/50 text-white/50 cursor-not-allowed'
+                : 'bg-gradient-to-r from-primary-600 to-primary-600 text-white hover:shadow-glow-primary cursor-pointer'
               }
             `}
           >

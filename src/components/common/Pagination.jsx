@@ -12,7 +12,8 @@ import Button from './Button';
  * @param {Function} props.onPageChange - Callback when page changes
  * @param {boolean} props.showPageNumbers - Show individual page numbers
  * @param {number} props.siblingCount - Number of siblings to show around current
- * @param {string} props.variant - 'default' | 'minimal'
+ * @param {number[]} props.pageSizeOptions - Page sizes to offer (needs onPageSizeChange)
+ * @param {Function} props.onPageSizeChange - Callback with the new page size
  * @param {string} props.size - 'sm' | 'md' | 'lg'
  */
 const Pagination = ({
@@ -23,7 +24,8 @@ const Pagination = ({
   onPageChange,
   showPageNumbers = true,
   siblingCount = 1,
-  variant = 'default',
+  pageSizeOptions,
+  onPageSizeChange,
   size = 'md',
 }) => {
   const handlePageChange = (page) => {
@@ -85,12 +87,13 @@ const Pagination = ({
     <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
       {/* Items info */}
       <div className="text-sm text-gray-600 dark:text-gray-400">
-        Showing <span className="font-semibold">{startItem}-{endItem}</span> of{' '}
-        <span className="font-semibold">{totalItems}</span> results
+        {totalItems > 0
+          ? `Showing ${startItem.toLocaleString('en-IN')}–${endItem.toLocaleString('en-IN')} of ${totalItems.toLocaleString('en-IN')}`
+          : '0 results'}
       </div>
 
       {/* Pagination controls */}
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center justify-center gap-1.5">
         {/* Previous button */}
         <Button
           variant="ghost"
@@ -126,7 +129,7 @@ const Pagination = ({
                 onClick={() => handlePageChange(page)}
                 aria-label={`Page ${page}`}
                 aria-current={isCurrent ? 'page' : undefined}
-                className={isCurrent ? 'min-w-[2.5rem]' : ''}
+                className="min-w-10"
               >
                 {page}
               </Button>
@@ -138,7 +141,7 @@ const Pagination = ({
           variant="ghost"
           size={size}
           onClick={() => handlePageChange(currentPage + 1)}
-          disabled={currentPage === totalPages}
+          disabled={currentPage >= totalPages}
           aria-label="Next page"
         >
           <ChevronRight className="w-4 h-4" />
@@ -146,10 +149,15 @@ const Pagination = ({
       </div>
 
       {/* Page size selector (optional) */}
-      {variant === 'default' && (
-        <div className="text-sm text-gray-600 dark:text-gray-400">
-          Page size: <span className="font-semibold">{pageSize}</span>
-        </div>
+      {onPageSizeChange && pageSizeOptions && (
+        <select
+          aria-label="Rows per page"
+          value={pageSize}
+          onChange={(event) => onPageSizeChange(Number(event.target.value))}
+          className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"
+        >
+          {pageSizeOptions.map((option) => <option key={option} value={option}>{option} / page</option>)}
+        </select>
       )}
     </div>
   );

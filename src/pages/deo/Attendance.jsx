@@ -1147,9 +1147,6 @@ const Attendance = ({ embedded = false }) => {
                       </td>
                       <td className="px-5 py-4">
                         <div className="flex min-w-0 items-center gap-3">
-                          <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-300">
-                            <School className="h-5 w-5" />
-                          </span>
                           <span className="min-w-0">
                             <span className="block truncate text-sm font-semibold text-gray-900 dark:text-white">{school.name}</span>
                             <span className="text-xs text-gray-500">{school.district || 'District not available'}</span>
@@ -1239,9 +1236,6 @@ const Attendance = ({ embedded = false }) => {
                                   className="flex flex-col gap-3 border-b border-gray-100 px-4 py-3 last:border-b-0 dark:border-gray-800 sm:flex-row sm:items-center"
                                 >
                                   <div className="flex flex-1 items-center gap-3">
-                                    <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-300">
-                                      {vt.name.charAt(0)}
-                                    </span>
                                     <span className="min-w-0">
                                       <span className="block truncate text-sm font-semibold text-gray-900 dark:text-white">{vt.name}</span>
                                       <span className="block truncate text-xs font-semibold text-primary-600">{vt.teacherCode || '—'}</span>

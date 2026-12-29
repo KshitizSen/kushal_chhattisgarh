@@ -55,7 +55,7 @@ const guideContent = {
       { title: 'Schools List', description: 'Registered vocational schools monitor karein.', path: '/admin/manage-schools' },
       { title: 'Manage VTP & DEO', description: 'VTP aur DEO master records add ya update karein.', links: [{ label: 'Manage VTP', path: '/admin/manage-vtp' }, { label: 'Manage DEO', path: '/admin/manage-deo' }] },
       { title: 'Trades List', description: 'Vocational trades aur provider mapping dekhein.', path: '/admin/trades' },
-      { title: 'VT Updation Approval', description: 'District, block aur school mapping-change requests process karein.', path: '/admin/vt-updation-approval' },
+      { title: 'VT Update Approvals', description: 'District, block aur school mapping-change requests process karein.', path: '/admin/vt-updation-approval' },
     ],
   },
 };
@@ -69,7 +69,7 @@ const UserGuide = () => {
     return (
       <Card className="mx-auto max-w-2xl text-center" padding="lg">
         <HelpCircle className="mx-auto h-12 w-12 text-gray-400" />
-        <h1 className="mt-4 text-2xl font-bold text-gray-900 dark:text-white">Guide unavailable</h1>
+        <h2 className="mt-4 text-2xl font-bold text-gray-900 dark:text-white">Guide unavailable</h2>
         <p className="mt-2 text-gray-600 dark:text-gray-400">Is login role ke liye user guide available nahi hai.</p>
         <Link to="/" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-400">
           Dashboard par jayein <ArrowRight className="h-4 w-4" />
@@ -84,7 +84,7 @@ const UserGuide = () => {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-semibold uppercase tracking-wider text-primary-100">{guide.roleName} User Guide</p>
-            <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Aap is login me kya kar sakte hain?</h1>
+            <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Aap is login me kya kar sakte hain?</h2>
             <p className="mt-2 max-w-3xl text-sm text-primary-50 sm:text-base">{guide.introduction}</p>
           </div>
           <HelpCircle className="hidden h-16 w-16 shrink-0 text-white/25 sm:block" aria-hidden="true" />

@@ -12,7 +12,7 @@ const MainLayout = () => {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+    <div className="min-h-screen bg-primary-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
       <div className="flex min-h-screen">
         {/* Sidebar - desktop */}
         <div
@@ -21,7 +21,7 @@ const MainLayout = () => {
           }`}
         >
           <div
-            className={`fixed inset-y-0 left-0 z-20 hidden p-2 lg:block ${
+            className={`fixed inset-y-0 left-0 z-20 hidden lg:block ${
               sidebarCollapsed ? 'w-20' : 'w-64'
             }`}
           >
@@ -39,7 +39,7 @@ const MainLayout = () => {
               className="absolute inset-0 bg-gray-950/40 backdrop-blur-sm"
               onClick={() => setMobileSidebarOpen(false)}
             />
-            <div className="absolute inset-y-0 left-0 w-[min(17rem,85vw)] p-2">
+            <div className="absolute inset-y-0 left-0 w-[min(17rem,85vw)]">
               <Sidebar
                 collapsed={false}
                 onClose={() => setMobileSidebarOpen(false)}
@@ -52,7 +52,7 @@ const MainLayout = () => {
         {/* Main content */}
         <div className="flex min-w-0 flex-1 flex-col">
           <Header onMenuToggle={() => setMobileSidebarOpen(true)} />
-          <main className="app-density flex-1 px-3 pb-5 pt-3 sm:px-5 lg:px-6">
+          <main className="app-density flex-1 px-3 pb-5 pt-4 sm:px-5">
             <div className="page-route-content w-full">
               <Outlet />
             </div>

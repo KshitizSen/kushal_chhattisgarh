@@ -158,7 +158,7 @@ const Login = () => {
               <button
                 type="button"
                 onClick={() => setShowPassword((current) => !current)}
-                className="rounded-lg p-1.5 text-white/30 transition-all duration-200 hover:bg-white/[0.06] hover:text-white/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50"
+                className="rounded-lg p-1.5 text-white/30 transition-all duration-200 hover:bg-white/[0.06] hover:text-white/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -189,7 +189,7 @@ const Login = () => {
               </label>
               <Link
                 to="/forgot-password"
-                className="text-xs font-semibold text-violet-400/80 underline-offset-2 transition-colors hover:text-violet-300 hover:underline"
+                className="text-xs font-semibold text-primary-400/80 underline-offset-2 transition-colors hover:text-primary-300 hover:underline"
               >
                 Forgot password?
               </Link>
@@ -201,9 +201,9 @@ const Login = () => {
             disabled={isLoading || rolesLoading || !selectedRole}
             whileHover={{ scale: isLoading ? 1 : 1.01 }}
             whileTap={{ scale: isLoading ? 1 : 0.985 }}
-            className={`auth-submit-btn flex h-[52px] w-full items-center justify-center gap-2.5 rounded-xl text-sm font-semibold tracking-wide transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent ${isLoading || rolesLoading || !selectedRole
-              ? 'cursor-not-allowed bg-violet-600/30 text-white/40'
-              : 'cursor-pointer bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-600 bg-[length:200%_100%] text-white hover:bg-right hover:shadow-[0_8px_30px_rgba(139,92,246,0.35)]'
+            className={`auth-submit-btn flex h-[52px] w-full items-center justify-center gap-2.5 rounded-xl text-sm font-semibold tracking-wide transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent ${isLoading || rolesLoading || !selectedRole
+              ? 'cursor-not-allowed bg-primary-600/30 text-white/40'
+              : 'cursor-pointer bg-gradient-to-r from-primary-600 via-primary-500 to-primary-600 bg-[length:200%_100%] text-white hover:bg-right hover:shadow-[0_8px_30px_rgba(47,116,251,0.35)]'
             }`}
           >
             {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <LogIn className="h-4 w-4" />}

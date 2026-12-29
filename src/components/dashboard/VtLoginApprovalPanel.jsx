@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, ClipboardList, MapPin, Users } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ClipboardList, MapPin, Users } from 'lucide-react';
 import Badge from '../common/Badge';
 import Pagination from '../common/Pagination';
 import Table from '../common/Table';
@@ -130,16 +130,16 @@ const VtLoginApprovalPanel = ({ role }) => {
   })), [rows, page, pageSize]);
 
   const cardItems = [
-    { label: 'Registered VTs', value: summary.total_registered, Icon: Users, tone: 'text-blue-600 bg-blue-50 dark:bg-blue-900/20' },
-    { label: 'Approved for Login', value: summary.approved_for_login, Icon: CheckCircle2, tone: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20' },
-    { label: 'Approval Remaining', value: summary.approvals_remaining, Icon: ClipboardList, tone: 'text-amber-600 bg-amber-50 dark:bg-amber-900/20', clickable: true },
+    { label: 'Registered VTs', value: summary.total_registered, Icon: Users, tone: 'text-primary-600 bg-primary-100 dark:bg-primary-900/40' },
+    { label: 'Approved for Login', value: summary.approved_for_login, Icon: CheckCircle2, tone: 'text-emerald-600 bg-emerald-100 dark:bg-emerald-900/20' },
+    { label: 'Approval Remaining', value: summary.approvals_remaining, Icon: ClipboardList, tone: 'text-orange-600 bg-orange-100 dark:bg-orange-900/30', clickable: true },
   ];
 
   return (
-    <section className="space-y-4" aria-label="VT login approval summary">
+    <section className="space-y-4 rounded-xl border border-gray-200 bg-white p-5 shadow-[0_2px_10px_rgba(16,57,168,0.06)] dark:border-gray-800 dark:bg-gray-900" aria-label="VT login approval summary">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white">VT Login Approvals</h2>
+          <h2 className="font-heading text-xl font-bold text-gray-900 dark:text-white">VT Login Approvals</h2>
           <p className="text-sm text-gray-500 dark:text-gray-400">
             A VT is approved for login after both Principal and VTP approvals.
           </p>
@@ -180,13 +180,18 @@ const VtLoginApprovalPanel = ({ role }) => {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {cardItems.map(({ label, value, Icon, tone, clickable }) => {
           const content = (
-            <div className={`flex h-full min-h-28 items-center gap-4 rounded-xl border border-gray-200 bg-white p-4 text-left shadow-sm dark:border-gray-800 dark:bg-gray-900 ${clickable ? 'transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500' : ''}`}>
+            <div className={`flex h-full items-center gap-4 rounded-xl border border-gray-200 p-4 text-left dark:border-gray-800 ${clickable ? 'transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500' : ''}`}>
               <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${tone}`}><Icon className="h-6 w-6" /></span>
-              <span>
+              <span className="min-w-0 flex-1">
                 <span className="block text-2xl font-bold text-gray-900 dark:text-white">{summaryLoading ? '...' : Number(value || 0).toLocaleString('en-IN')}</span>
                 <span className="mt-1 block text-sm font-medium text-gray-600 dark:text-gray-300">{label}</span>
-                {clickable && <span className="mt-1 block text-xs text-primary-600 dark:text-primary-400">Click to view VT list</span>}
               </span>
+              {clickable && (
+                <span className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-primary-600 dark:text-primary-400">
+                  {isListOpen ? 'Hide list' : 'View list'}
+                  <ArrowRight className={`h-4 w-4 transition-transform ${isListOpen ? '-rotate-90' : ''}`} />
+                </span>
+              )}
             </div>
           );
           return clickable ? (

@@ -175,7 +175,7 @@ const STATUS_META = {
   absent: { label: 'Absent', variant: 'danger', cell: 'bg-danger-100 text-danger-800 dark:bg-danger-900/40 dark:text-danger-200' },
   late: { label: 'Late', variant: 'warning', cell: 'bg-warning-100 text-warning-800 dark:bg-warning-900/40 dark:text-warning-200' },
   half_day: { label: 'Half Day', variant: 'warning', cell: 'bg-warning-100 text-warning-800 dark:bg-warning-900/40 dark:text-warning-200' },
-  leave: { label: 'On Leave', variant: 'primary', cell: 'bg-primary-100 text-primary-800 dark:bg-primary-900/40 dark:text-primary-200' },
+  leave: { label: 'On Leave', variant: 'warning', cell: 'bg-warning-100 text-warning-800 dark:bg-warning-900/40 dark:text-warning-200' },
   onduty: { label: 'On Duty', variant: 'info', cell: 'bg-accent-100 text-accent-800 dark:bg-accent-900/40 dark:text-accent-200' },
   holiday: { label: 'Holiday', variant: 'gray', cell: 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200' },
 };

@@ -64,9 +64,6 @@ const calcWorkHours = (checkIn, checkOut) => {
 
 const personCell = (name, subtitle, teacherCode) => (
   <div className="flex items-center gap-3">
-    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 font-semibold text-primary-600">
-      {name?.charAt(0) || '?'}
-    </div>
     <div>
       <p className="font-medium text-gray-900 dark:text-white">{name || '-'}</p>
       {teacherCode && <p className="text-xs font-semibold text-primary-600">{teacherCode}</p>}
